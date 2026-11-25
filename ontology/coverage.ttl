@@ -1,0 +1,109 @@
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#coverage> a owl:Ontology ;
+    dc:title "gUFO-BCP 47 Language Tags clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+bcp47:Coverage-5646-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.1" ; cov:status "encoded" ;
+    cov:addressedBy bcp47:LanguageTag , bcp47:Langtag , bcp47:PrivateUseTag , bcp47:GrandfatheredTag , bcp47:Subtag ;
+    rdfs:label "5646:2.1 coverage"@en .
+
+bcp47:Coverage-5646-2-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.1.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Case does not distinguish a tag. Comparison is a locale-neutral map of US-ASCII letters, and SpecialCasing.txt names locale maps that would emit a character outside that repertoire. OWL 2 DL class restrictions do not compute that map. Recommended capitalization is a presentation convention." ;
+    rdfs:label "5646:2.1.1 coverage"@en .
+
+bcp47:Coverage-5646-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Private-use and extension sequences are final and are not interleaved with other subtags. OWL 2 DL object properties do not state the order of their fillers. The single private-use trailer and the extension slot are the syntax in 5646:2.1." ;
+    rdfs:label "5646:2.2 coverage"@en .
+
+bcp47:Coverage-5646-2-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Two-letter and three-letter primary language subtags are IANA registry rows taken from ISO 639-1:2002, ISO 639-2:1998, ISO 639-3:2007, and ISO 639-5:2008, including later assignments of those registration authorities. Those code tables are not axioms in this ontology. The one primary-language slot is 5646:2.1." ;
+    rdfs:label "5646:2.2.1 coverage"@en .
+
+bcp47:Coverage-5646-2-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An extended language subtag record carries one Prefix and a Preferred-Value equal to the subtag. The second and third positions in the production stay well-formed and are permanently invalid. The registry file is not an OWL individual. The well-formed group of one to three subtags is 5646:2.1, and the validity conditions are 5646:2.2.9." ;
+    rdfs:label "5646:2.2.2 coverage"@en .
+
+bcp47:Coverage-5646-2-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Script subtags are four-letter ISO 15924:2004 codes as entered in the IANA registry, and a Suppress-Script field says when the subtag adds nothing. They follow the language subtags and precede the other subtags. OWL 2 DL properties do not state that order. The at-most-one script slot is 5646:2.1." ;
+    rdfs:label "5646:2.2.3 coverage"@en .
+
+bcp47:Coverage-5646-2-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.4" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Region subtags are ISO 3166-1:2006 alpha-2 codes or UN M.49 Revision 4 numeric codes as entered in the IANA registry. The privately used ranges stay private. The at-most-one region slot is 5646:2.1." ;
+    rdfs:label "5646:2.2.4 coverage"@en .
+
+bcp47:Coverage-5646-2-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.5" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Variant subtags are registry records with Prefix constraints. A variant that starts with a digit is four to eight characters, and one that starts with a letter is five to eight. OWL 2 DL does not test those character lengths. The repeatable variant slot is 5646:2.1." ;
+    rdfs:label "5646:2.2.5 coverage"@en .
+
+bcp47:Coverage-5646-2-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.6" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An extension follows a primary language subtag and is absent from a private-use tag. Each singleton other than x is assigned in the extensions registry, and the subtags that follow it obey that extension's specification. This ontology does not import those specifications. The extension slot and the exclusion of singleton x are 5646:2.1." ;
+    rdfs:label "5646:2.2.6 coverage"@en .
+
+bcp47:Coverage-5646-2-2-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.7" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Values of private-use subtags are fixed by private agreement. The ranges reserved by ISO 639 and ISO 3166 for private use stay private. Singleton x and the one or more private-use subtags are 5646:2.1." ;
+    rdfs:label "5646:2.2.7 coverage"@en .
+
+bcp47:Coverage-5646-2-2-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.8" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The regular and irregular lists are the closed enumeration in 5646:2.1. Redundant registrations, and the rule that the grandfathered set does not grow, are registry policy over that fixed list." ;
+    rdfs:label "5646:2.2.8 coverage"@en .
+
+bcp47:Coverage-5646-2-2-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5646:2.2.9" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Validity is well-formedness plus membership of the non-extension subtags in one dated IANA registry, with no repeated variant and no repeated singleton. OWL 2 DL cannot state membership in that external file, or the absence of a repeat along an open sequence of fillers." ;
+    rdfs:label "5646:2.2.9 coverage"@en .
+
+bcp47:Coverage-4647-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Matching is case-insensitive, and a wildcard matches a sequence of subtags. Those are procedures over the range productions in 4647:2.1 and 4647:2.2. This ontology does not declare an event class for a match." ;
+    rdfs:label "4647:2 coverage"@en .
+
+bcp47:Coverage-4647-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:2.1" ; cov:status "encoded" ;
+    cov:addressedBy bcp47:BasicLanguageRange ;
+    rdfs:label "4647:2.1 coverage"@en .
+
+bcp47:Coverage-4647-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:2.2" ; cov:status "encoded" ;
+    cov:addressedBy bcp47:ExtendedLanguageRange , bcp47:LanguageRangeLanguage ;
+    rdfs:label "4647:2.2 coverage"@en .
+
+bcp47:Coverage-4647-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:2.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A language priority list is an ordered or weighted list of ranges whose syntax belongs to the protocol that uses it. OWL 2 DL properties do not state that order, and this ontology does not own the protocol syntax." ;
+    rdfs:label "4647:2.3 coverage"@en .
+
+bcp47:Coverage-4647-3-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:3.3.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Basic filtering walks a range against a tag from the left, and the single asterisk matches any tag. The walk is a procedure. The basic range production is 4647:2.1." ;
+    rdfs:label "4647:3.3.1 coverage"@en .
+
+bcp47:Coverage-4647-3-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:3.3.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Extended filtering walks each subtag, and an asterisk matches a sequence in that position. The walk is a procedure. The extended range production is 4647:2.2. Verified erratum 8838 points the section 2.2 cross-reference here." ;
+    rdfs:label "4647:3.3.2 coverage"@en .
+
+bcp47:Coverage-4647-3-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:3.4" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Lookup truncates the range from the right until a tag matches or the default remains. Truncation is a procedure over the tag and range classes." ;
+    rdfs:label "4647:3.4 coverage"@en .
+
+bcp47:Coverage-4647-3-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4647:3.4.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The specification that uses lookup chooses the default. This ontology does not own that specification, so it does not name a default." ;
+    rdfs:label "4647:3.4.1 coverage"@en .

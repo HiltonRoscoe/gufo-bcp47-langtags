@@ -1,0 +1,3 @@
+references/*.txt -text
+ontology/extracted-manifest.txt -text
+ontology/provisions.tsv -text

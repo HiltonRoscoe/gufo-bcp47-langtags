@@ -1,0 +1,565 @@
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#grammar> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/bcp47#> ;
+    dc:title "gUFO-BCP 47 language-tag grammar"@en ;
+    rdfs:comment """
+        Grammar of well-formed language tags (RFC 5646) and of language
+        ranges (RFC 4647). Reference decisions, before any axiom.
+
+        The spine imports only http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup#. This module imports only
+        the spine. Publication, formal language, constraint, violation,
+        amends, and alignsWith stay in markup. alignsWith is not redeclared
+        and no alignsWith triple is asserted. A language tag is not an
+        element, an attribute, or a relator. The attribute that later spells
+        xml:lang is not a class in this namespace. That attribute uses
+        bcp47:LanguageTag.
+
+        Every class in this module is an abstract individual
+        (gufo:AbstractIndividual) and asserts the stereotype
+        gufo:AbstractIndividualType. None is a quality, so none uses
+        gufo:hasQualityValue or gufo:hasReifiedQualityValue. None is an
+        event. None is a Kind of gufo:Object.
+
+        bcp47:LanguageTagLanguage and bcp47:LanguageRangeLanguage subclass
+        markup:FormalLanguage. Subject publications are
+        markup:HostSpecification. Cited publications are
+        markup:ReferencedPublication. ISO publications are
+        markup:InternationalStandard. This module does not import the
+        requirement-levels module, so it does not use markup:IetfRfc.
+        markup:rfc2119 is not redeclared.
+
+        RFC 5646 (September 2009) is the modeled language-tag edition.
+        RFC 4647 (September 2006) is the modeled language-range edition.
+        Together they are BCP 47. Both are pinned as plain text. RFC 5646
+        obsoletes RFC 4646. RFC 4647 cites RFC 4646. The language-tag class
+        is the RFC 5646 Language-Tag production. RFC 4646, RFC 3066, and
+        RFC 1766 are earlier editions: cited, not imported, and not a
+        second tag class.
+
+        RFC 5234 (January 2008) is the ABNF edition RFC 5646 cites.
+        RFC 4234 (October 2005) is the ABNF edition RFC 4647 cites.
+        gufo-rfc5234-abnf is not imported. An ABNF rule is not a class here.
+
+        ISO 639-1:2002, ISO 639-2:1998, ISO 639-3:2007, ISO 639-5:2008,
+        ISO 15924:2004, ISO 3166-1:2006, and ISO/IEC 646:1991 are cited
+        international standards. UN M.49 Revision 4 (June 1999) is a cited
+        publication. Their code tables are not axioms. No local text of
+        those publications is pinned.
+
+        RFC 2026, RFC 2277, RFC 3339, RFC 5226, the Unicode Standard 5.0
+        (January 2007), UAX #14 (August 2006), and SpecialCasing
+        (March 2008) are normative references and are cited, not imported.
+
+        Informative XML 1.0 Third Edition (February 2004), named by
+        RFC 4647, is not incorporated. The XML ontology models Fifth
+        Edition (26 November 2008). Neither edition is imported.
+
+        The queue edge is markup. This module does not import
+        https://hiltonroscoe.com/ns/gufo/grove#,
+        https://hiltonroscoe.com/ns/gufo/xdm#,
+        https://hiltonroscoe.com/ns/gufo/xpath-functions#,
+        https://hiltonroscoe.com/ns/gufo/serialization#,
+        or https://hiltonroscoe.com/ns/gufo/citation#.
+
+        Well-formedness is the RFC 5646 Language-Tag production.
+        Validity is a dated registry plus non-repetition. There is no
+        ValidTag class. Filtering, lookup, and a priority list are
+        procedures. There is no event class for a match.
+        US-ASCII character lengths are not datatype facets.
+        Object properties do not order their fillers.
+        Definitions are original wording. bcp47:specQuote is unused.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language tags. Particular: abstract individual. Stereotype: AbstractIndividualType.
+# ---------------------------------------------------------------------------
+
+bcp47:LanguageTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "language tag"@en ;
+    skos:definition "A well-formed language tag: the generative form, a private-use tag, or a grandfathered tag. Later specifications that record an xml:lang value use this class. The attribute that spells the tag is not this class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Well-formedness is the Language-Tag production. Character lengths are not datatype facets, and the slot properties do not order their fillers. Not a relator, not a quality, and not an event."@en ;
+    cov:clauseNumber "5646:2.1" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( bcp47:Langtag bcp47:PrivateUseTag bcp47:GrandfatheredTag )
+    ] .
+
+bcp47:Langtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:LanguageTag ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasPrimaryLanguage ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass bcp47:PrimaryLanguageSubtag ] ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasPrivateUse ;
+          owl:allValuesFrom [ a owl:Class ; owl:complementOf bcp47:LanguageTag ] ] ;
+    rdfs:label "generative language tag"@en ;
+    skos:definition "The generative form of a well-formed language tag: one primary language subtag, then the optional extlang, script, region, variant, extension, and private-use slots."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A private-use trailer is a private-use sequence and not itself a language tag. A whole private-use tag is a different class."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:PrivateUseTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:LanguageTag , bcp47:PrivateUse ;
+    rdfs:label "private-use tag"@en ;
+    skos:definition "A well-formed language tag that consists only of a private-use sequence."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The same individual is the tag and the private-use sequence. It is not the generative form and not a grandfathered tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:GrandfatheredTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:LanguageTag ;
+    rdfs:label "grandfathered tag"@en ;
+    skos:definition "A well-formed language tag from the fixed grandfathered list. The list does not grow."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The class is exactly the regular list or the irregular list."@en ;
+    cov:clauseNumber "5646:2.1" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( bcp47:RegularGrandfatheredTag bcp47:IrregularGrandfatheredTag )
+    ] .
+
+bcp47:RegularGrandfatheredTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Langtag , bcp47:GrandfatheredTag ;
+    rdfs:label "regular grandfathered tag"@en ;
+    skos:definition "A grandfathered tag that matches the generative form and is registered as a whole tag. Its pieces are not extended-language or variant subtags."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The tag is not decomposed into subtag individuals."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:IrregularGrandfatheredTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:GrandfatheredTag ;
+    rdfs:label "irregular grandfathered tag"@en ;
+    skos:definition "A grandfathered tag that does not match the generative form."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. These tags are well-formed because the production lists them, not because they match langtag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:PrivateUse a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasSingleton ;
+          owl:hasValue bcp47:singletonX ] ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasPrivateUseSubtag ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass bcp47:PrivateUseSubtag ] ;
+    rdfs:label "private-use sequence"@en ;
+    skos:definition "A sequence introduced by singleton x and one or more private-use subtags, either as a whole tag or as the final trailer of a generative tag."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A trailer is not a language tag. A private-use tag is both this sequence and a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:Extlang a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasExtlangSubtag ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass bcp47:ExtlangSubtag ] ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasExtlangSubtag ;
+          owl:maxQualifiedCardinality "3"^^xsd:nonNegativeInteger ;
+          owl:onClass bcp47:ExtlangSubtag ] ;
+    rdfs:label "extended language group"@en ;
+    skos:definition "The group of one, two, or three extended language subtags on a generative tag. A second or third subtag is well-formed, and the registry rule makes it invalid."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The group is not itself a subtag and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:Extension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasSingleton ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass bcp47:Singleton ] ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasSingleton ;
+          owl:allValuesFrom [
+              a owl:Class ;
+              owl:complementOf [ a owl:Class ; owl:oneOf ( bcp47:singletonX ) ]
+          ] ] ,
+        [ a owl:Restriction ;
+          owl:onProperty bcp47:hasExtensionSubtag ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass bcp47:ExtensionSubtag ] ;
+    rdfs:label "extension"@en ;
+    skos:definition "A singleton other than x followed by one or more extension subtags."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. An extension is not a language tag and not a private-use sequence."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:Subtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "subtag"@en ;
+    skos:definition "One positional piece of a tag or of a private-use or extension sequence. A piece and the tag that contains it are different individuals, even when the tag has only one piece."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The subclasses are occurrence positions, not character-shape classes. The same spelling in two positions is two individuals."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:LanguageTagLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , markup:FormalLanguage ;
+    rdfs:label "language-tag language"@en ;
+    skos:definition "The formal language whose well-formed strings are language tags. The publication that states the rules is a different individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Subclass of markup:FormalLanguage. Not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+# ---------------------------------------------------------------------------
+# Subtag positions. Same particular and stereotype.
+# ---------------------------------------------------------------------------
+bcp47:PrimaryLanguageSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "primary language subtag"@en ;
+    skos:definition "The primary language occurrence on a generative tag. Character length is not a datatype facet."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:ExtlangSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "extended language subtag"@en ;
+    skos:definition "One extended language occurrence inside an extended language group."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:ScriptSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "script subtag"@en ;
+    skos:definition "The script occurrence on a generative tag. At most one such slot is a functional property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:RegionSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "region subtag"@en ;
+    skos:definition "The region occurrence on a generative tag. At most one such slot is a functional property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:VariantSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "variant subtag"@en ;
+    skos:definition "A variant occurrence on a generative tag. The property may repeat. Absence of a duplicate is a validity condition, not this class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:ExtensionSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "extension subtag"@en ;
+    skos:definition "A subtag that follows the singleton of an extension."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:PrivateUseSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "private-use subtag"@en ;
+    skos:definition "A subtag that follows singleton x in a private-use sequence."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:Singleton a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:Subtag ;
+    rdfs:label "singleton"@en ;
+    skos:definition "The single-character subtag that introduces a private-use sequence or an extension."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A positional occurrence. Not a character-shape class and not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+# ---------------------------------------------------------------------------
+# Language ranges. Same particular and stereotype. Basic and extended overlap:
+# the single wildcard meets both productions.
+# ---------------------------------------------------------------------------
+
+bcp47:LanguageRange a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "language range"@en ;
+    skos:definition "An identifier of a set of language tags. A range and a tag are different individuals, even when the spelling coincides."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a language tag and not a formal language."@en .
+
+bcp47:BasicLanguageRange a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:LanguageRange ;
+    rdfs:label "basic language range"@en ;
+    skos:definition "A basic language range, including the single wildcard. It is not required to be a well-formed language tag."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not disjoint with an extended language range."@en ;
+    cov:clauseNumber "4647:2.1" .
+
+bcp47:ExtendedLanguageRange a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , bcp47:LanguageRange ;
+    rdfs:label "extended language range"@en ;
+    skos:definition "An extended language range. A wildcard may occur in any position. The single wildcard is also a basic language range."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not disjoint with a basic language range."@en ;
+    cov:clauseNumber "4647:2.2" .
+
+bcp47:LanguageRangeLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , markup:FormalLanguage ;
+    rdfs:label "language-range language"@en ;
+    skos:definition "The formal language whose strings are language ranges. It is a different language from the language of language tags."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Subclass of markup:FormalLanguage. Not a language range."@en ;
+    cov:clauseNumber "4647:2.2" .
+
+# ---------------------------------------------------------------------------
+# Slots. Optional slots are functional. Variants and extensions may repeat.
+# ---------------------------------------------------------------------------
+
+bcp47:hasPrimaryLanguage a owl:ObjectProperty , owl:FunctionalObjectProperty ;
+    rdfs:domain bcp47:Langtag ;
+    rdfs:range bcp47:PrimaryLanguageSubtag ;
+    rdfs:label "has primary language"@en ;
+    skos:definition "Links a generative tag to its one primary language subtag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasExtlang a owl:ObjectProperty , owl:FunctionalObjectProperty ;
+    rdfs:domain bcp47:Langtag ;
+    rdfs:range bcp47:Extlang ;
+    rdfs:label "has extended language"@en ;
+    skos:definition "Links a generative tag to its at most one extended language group."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasExtlangSubtag a owl:ObjectProperty ;
+    rdfs:domain bcp47:Extlang ;
+    rdfs:range bcp47:ExtlangSubtag ;
+    rdfs:label "has extended language subtag"@en ;
+    skos:definition "Links an extended language group to one of its one to three subtags."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasScript a owl:ObjectProperty , owl:FunctionalObjectProperty ;
+    rdfs:domain bcp47:Langtag ;
+    rdfs:range bcp47:ScriptSubtag ;
+    rdfs:label "has script"@en ;
+    skos:definition "Links a generative tag to its at most one script subtag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasRegion a owl:ObjectProperty , owl:FunctionalObjectProperty ;
+    rdfs:domain bcp47:Langtag ;
+    rdfs:range bcp47:RegionSubtag ;
+    rdfs:label "has region"@en ;
+    skos:definition "Links a generative tag to its at most one region subtag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasVariant a owl:ObjectProperty ;
+    rdfs:domain bcp47:Langtag ;
+    rdfs:range bcp47:VariantSubtag ;
+    rdfs:label "has variant"@en ;
+    skos:definition "Links a generative tag to a variant subtag. The property may have more than one filler."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasExtension a owl:ObjectProperty ;
+    rdfs:domain bcp47:Langtag ;
+    rdfs:range bcp47:Extension ;
+    rdfs:label "has extension"@en ;
+    skos:definition "Links a generative tag to an extension. The property may have more than one filler."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasPrivateUse a owl:ObjectProperty , owl:FunctionalObjectProperty ;
+    rdfs:domain bcp47:Langtag ;
+    rdfs:range bcp47:PrivateUse ;
+    rdfs:label "has private use"@en ;
+    skos:definition "Links a generative tag to its at most one private-use trailer. The trailer is not a language tag."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasSingleton a owl:ObjectProperty , owl:FunctionalObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( bcp47:PrivateUse bcp47:Extension ) ] ;
+    rdfs:range bcp47:Singleton ;
+    rdfs:label "has singleton"@en ;
+    skos:definition "Links a private-use sequence or an extension to its one singleton."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasExtensionSubtag a owl:ObjectProperty ;
+    rdfs:domain bcp47:Extension ;
+    rdfs:range bcp47:ExtensionSubtag ;
+    rdfs:label "has extension subtag"@en ;
+    skos:definition "Links an extension to one of its extension subtags."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+bcp47:hasPrivateUseSubtag a owl:ObjectProperty ;
+    rdfs:domain bcp47:PrivateUse ;
+    rdfs:range bcp47:PrivateUseSubtag ;
+    rdfs:label "has private-use subtag"@en ;
+    skos:definition "Links a private-use sequence to one of its private-use subtags."@en ;
+    cov:clauseNumber "5646:2.1" .
+
+# ---------------------------------------------------------------------------
+# Disjointness. Basic and extended ranges are not disjoint.
+# Private-use is not disjoint with language tag: a private-use tag is both.
+# ---------------------------------------------------------------------------
+
+bcp47:Langtag owl:disjointWith bcp47:PrivateUseTag .
+bcp47:IrregularGrandfatheredTag owl:disjointWith bcp47:Langtag , bcp47:RegularGrandfatheredTag .
+bcp47:PrivateUseTag owl:disjointWith bcp47:GrandfatheredTag .
+bcp47:LanguageTag owl:disjointWith bcp47:Subtag , bcp47:Extlang , bcp47:Extension ,
+        bcp47:LanguageRange , markup:FormalLanguage .
+bcp47:PrivateUse owl:disjointWith bcp47:Extension , bcp47:Extlang , bcp47:Subtag .
+bcp47:Extlang owl:disjointWith bcp47:Extension , bcp47:Subtag .
+bcp47:Extension owl:disjointWith bcp47:Subtag .
+bcp47:LanguageRange owl:disjointWith bcp47:Subtag , markup:FormalLanguage .
+bcp47:LanguageTagLanguage owl:disjointWith bcp47:LanguageRangeLanguage .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+      bcp47:PrimaryLanguageSubtag
+      bcp47:ExtlangSubtag
+      bcp47:ScriptSubtag
+      bcp47:RegionSubtag
+      bcp47:VariantSubtag
+      bcp47:ExtensionSubtag
+      bcp47:PrivateUseSubtag
+      bcp47:Singleton
+  )
+] .
+
+bcp47:singletonX a owl:NamedIndividual , bcp47:Singleton ;
+    rdfs:label "x"@en ;
+    rdfs:comment "The singleton that introduces every private-use sequence."@en .
+
+# ---------------------------------------------------------------------------
+# The grandfathered lists are closed. Spellings are labels, not parsed here.
+# ---------------------------------------------------------------------------
+
+bcp47:irregular-en-GB-oed a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "en-GB-oed"@en .
+
+bcp47:irregular-i-ami a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-ami"@en .
+
+bcp47:irregular-i-bnn a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-bnn"@en .
+
+bcp47:irregular-i-default a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-default"@en .
+
+bcp47:irregular-i-enochian a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-enochian"@en .
+
+bcp47:irregular-i-hak a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-hak"@en .
+
+bcp47:irregular-i-klingon a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-klingon"@en .
+
+bcp47:irregular-i-lux a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-lux"@en .
+
+bcp47:irregular-i-mingo a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-mingo"@en .
+
+bcp47:irregular-i-navajo a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-navajo"@en .
+
+bcp47:irregular-i-pwn a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-pwn"@en .
+
+bcp47:irregular-i-tao a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-tao"@en .
+
+bcp47:irregular-i-tay a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-tay"@en .
+
+bcp47:irregular-i-tsu a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "i-tsu"@en .
+
+bcp47:irregular-sgn-BE-FR a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "sgn-BE-FR"@en .
+
+bcp47:irregular-sgn-BE-NL a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "sgn-BE-NL"@en .
+
+bcp47:irregular-sgn-CH-DE a owl:NamedIndividual , bcp47:IrregularGrandfatheredTag ;
+    rdfs:label "sgn-CH-DE"@en .
+
+bcp47:regular-art-lojban a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "art-lojban"@en .
+
+bcp47:regular-cel-gaulish a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "cel-gaulish"@en .
+
+bcp47:regular-no-bok a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "no-bok"@en .
+
+bcp47:regular-no-nyn a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "no-nyn"@en .
+
+bcp47:regular-zh-guoyu a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "zh-guoyu"@en .
+
+bcp47:regular-zh-hakka a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "zh-hakka"@en .
+
+bcp47:regular-zh-min a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "zh-min"@en .
+
+bcp47:regular-zh-min-nan a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "zh-min-nan"@en .
+
+bcp47:regular-zh-xiang a owl:NamedIndividual , bcp47:RegularGrandfatheredTag ;
+    rdfs:label "zh-xiang"@en .
+
+bcp47:IrregularGrandfatheredTag owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf (
+        bcp47:irregular-en-GB-oed
+        bcp47:irregular-i-ami
+        bcp47:irregular-i-bnn
+        bcp47:irregular-i-default
+        bcp47:irregular-i-enochian
+        bcp47:irregular-i-hak
+        bcp47:irregular-i-klingon
+        bcp47:irregular-i-lux
+        bcp47:irregular-i-mingo
+        bcp47:irregular-i-navajo
+        bcp47:irregular-i-pwn
+        bcp47:irregular-i-tao
+        bcp47:irregular-i-tay
+        bcp47:irregular-i-tsu
+        bcp47:irregular-sgn-BE-FR
+        bcp47:irregular-sgn-BE-NL
+        bcp47:irregular-sgn-CH-DE
+    )
+] .
+
+bcp47:RegularGrandfatheredTag owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf (
+        bcp47:regular-art-lojban
+        bcp47:regular-cel-gaulish
+        bcp47:regular-no-bok
+        bcp47:regular-no-nyn
+        bcp47:regular-zh-guoyu
+        bcp47:regular-zh-hakka
+        bcp47:regular-zh-min
+        bcp47:regular-zh-min-nan
+        bcp47:regular-zh-xiang
+    )
+] .
+
+[ a owl:AllDifferent ;
+  owl:distinctMembers (
+        bcp47:irregular-en-GB-oed
+        bcp47:irregular-i-ami
+        bcp47:irregular-i-bnn
+        bcp47:irregular-i-default
+        bcp47:irregular-i-enochian
+        bcp47:irregular-i-hak
+        bcp47:irregular-i-klingon
+        bcp47:irregular-i-lux
+        bcp47:irregular-i-mingo
+        bcp47:irregular-i-navajo
+        bcp47:irregular-i-pwn
+        bcp47:irregular-i-tao
+        bcp47:irregular-i-tay
+        bcp47:irregular-i-tsu
+        bcp47:irregular-sgn-BE-FR
+        bcp47:irregular-sgn-BE-NL
+        bcp47:irregular-sgn-CH-DE
+        bcp47:regular-art-lojban
+        bcp47:regular-cel-gaulish
+        bcp47:regular-no-bok
+        bcp47:regular-no-nyn
+        bcp47:regular-zh-guoyu
+        bcp47:regular-zh-hakka
+        bcp47:regular-zh-min
+        bcp47:regular-zh-min-nan
+        bcp47:regular-zh-xiang
+        bcp47:singletonX
+  )
+] .

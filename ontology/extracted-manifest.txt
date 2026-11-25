@@ -1,0 +1,397 @@
+FILE references/rfc4647.txt
+SECTIONS
+1		Introduction
+2		The Language Range
+2.1	2	Basic Language Range
+2.2	2	Extended Language Range
+2.3	2	The Language Priority List
+3		Types of Matching
+3.1	3	Choosing a Matching Scheme
+3.2	3	Implementation Considerations
+3.3	3	Filtering
+3.3.1	3.3	Basic Filtering
+3.3.2	3.3	Extended Filtering
+3.4	3	Lookup
+3.4.1	3.4	Default Values
+4		Other Considerations
+4.1	4	Choosing Language Ranges
+4.2	4	Meaning of Language Tags and Ranges
+4.3	4	Considerations for Private-Use Subtags
+4.4	4	Length Considerations for Language Ranges
+5		Security Considerations
+6		Character Set Considerations
+7		References
+7.1	7	Normative References
+7.2	7	Informative References
+PRODUCTIONS
+PROVISIONS
+1	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC2119].
+2	MUST	In a language range, each subtag MUST either be a sequence of ASCII alphanumeric characters or the single character '*' (%x2A, ASTERISK).
+2	MUST NOT	Language tags and thus language ranges are to be treated as case- insensitive: there exist conventions for the capitalization of some of the subtags, but these MUST NOT be taken to carry meaning.
+2	MUST	Matching of language tags to language ranges MUST be done in a case- insensitive manner.
+3	MUST	Protocols and specifications requiring conformance to this specification MUST clearly indicate the particular mechanism used in selecting or matching language tags.
+3.2	MUST	When specifying a protocol operation using matching, the protocol MUST specify: o Which type(s) of language tag matching it uses o Whether the operation returns a single result (lookup) or a possibly empty set of results (filtering) o For lookup, what the default item is (or the sequence of operations or configuration information used to determine the default) when no matching tag is found.
+3.2	MUST	Applications, protocols, or specifications that canonicalize ranges MUST either perform matching operations with both the canonical and original (unmodified) form of the range or MUST also canonicalize each tag for the purposes of comparison.
+3.2	MUST	An application, protocol, or specification MUST choose to a) map extended language ranges to basic ranges using the algorithm below, b) reject any extended language ranges in the language priority list that are not valid basic language ranges, or c) treat each extended language range as if it were a basic language range, which will have the same result as ignoring them, since these ranges will not match any valid language tags.
+3.3	MAY	If the language priority list (see Section 2.3) contains more than one range, the content returned is typically ordered in descending level of preference, but it MAY be unordered, according to the needs of the application or protocol.
+3.3.1	MAY	A protocol that uses language ranges MAY specify additional rules about the semantics of "*"; for instance, HTTP/1.1 [RFC2616] specifies that the range "*" matches only languages not matched by any other range within an "Accept-Language" header.
+3.4	MAY	However, an implementation MAY remove these from ranges prior to performing the lookup (provided the implementation also removes them from the tags being compared).
+3.4	SHOULD NOT	Such modification is internal to the implementation and applications, protocols, or specifications SHOULD NOT remove or modify subtags in content that they return or forward, because this removes information that can be used elsewhere.
+3.4	MUST	Applications, protocols, or specifications that accept extended language ranges MUST define which item is returned when more than one item matches the extended language range.
+3.4.1	MUST	Each application, protocol, or specification that uses lookup MUST define the defaulting behavior when no tag matches the language priority list.
+3.4.1	MUST	Some examples of defaulting behavior include: o return an item with no language tag or an item of a non-linguistic nature, such as an image or sound o return a null string as the language tag value, in cases where the protocol permits the empty value (see, for example, "xml:lang" in [XML10]) o return a particular language tag designated for the operation o return the language tag "i-default" (see [RFC2277]) o return an error condition or error message o return a list of available languages for the user to select from When performing lookup using a language priority list, the progressive search MUST process each language range in the list before seeking or calculating the default.
+3.4.1	MAY	The default value MAY be calculated or include additional searching or matching.
+3.4.1	MUST	If this approach is chosen, this language range MUST be treated as if it were appended to the end of the language priority list as a whole, rather than after each item in the language priority list.
+3.4.1	MUST	The application, protocol, or specification MUST also define the defaulting behavior if that search fails to find a matching tag or item.
+4.1	SHOULD	Users SHOULD select language ranges that are well-formed, valid language tags according to [RFC4646] (substituting wildcards as appropriate in extended language ranges).
+4.1	SHOULD	Users SHOULD avoid subtags that add no distinguishing value to a language range.
+4.1	SHOULD	If the user cannot be sure which scheme is being used (or if more than one might be applied to a given request), the user SHOULD specify the most specific (largest number of subtags) range first and then supply shorter prefixes later in the list to ensure that filtering returns a complete set of tags.
+4.1	SHOULD NOT	For these languages, script subtags SHOULD NOT be used to form a language range.
+4.1	SHOULD	Users SHOULD avoid using these subtags in language ranges, since they interfere with the selection of available content.
+4.3	SHOULD	Great caution SHOULD be used in employing private-use subtags in content or protocols intended for general use.
+FILE references/rfc5646.txt
+SECTIONS
+1		Introduction
+2		The Language Tag
+2.1	2	Syntax
+2.1.1	2.1	Formatting of Language Tags
+2.2	2	Language Subtag Sources and Interpretation
+2.2.1	2.2	Primary Language Subtag
+2.2.2	2.2	Extended Language Subtags
+2.2.3	2.2	Script Subtag
+2.2.4	2.2	Region Subtag
+2.2.5	2.2	Variant Subtags
+2.2.6	2.2	Extension Subtags
+2.2.7	2.2	Private Use Subtags
+2.2.8	2.2	Grandfathered and Redundant Registrations
+2.2.9	2.2	Classes of Conformance
+3		Registry Format and Maintenance
+3.1	3	Format of the IANA Language Subtag Registry
+3.1.1	3.1	File Format
+3.1.2	3.1	Record and Field Definitions
+3.1.3	3.1	Type Field
+3.1.4	3.1	Subtag and Tag Fields
+3.1.5	3.1	Description Field
+3.1.6	3.1	Deprecated Field
+3.1.7	3.1	Preferred-Value Field
+3.1.8	3.1	Prefix Field
+3.1.9	3.1	Suppress-Script Field
+3.1.10	3.1	Macrolanguage Field
+3.1.11	3.1	Scope Field
+3.1.12	3.1	Comments Field
+3.2	3	Language Subtag Reviewer
+3.3	3	Maintenance of the Registry
+3.4	3	Stability of IANA Registry Entries
+3.5	3	Registration Procedure for Subtags
+3.6	3	Possibilities for Registration
+3.7	3	Extensions and the Extensions Registry
+3.8	3	Update of the Language Subtag Registry
+3.9	3	Applicability of the Subtag Registry
+4		Formation and Processing of Language Tags
+4.1	4	Choice of Language Tag
+4.1.1	4.1	Tagging Encompassed Languages
+4.1.2	4.1	Using Extended Language Subtags
+4.2	4	Meaning of the Language Tag
+4.3	4	Lists of Languages
+4.4	4	Length Considerations
+4.4.1	4.4	Working with Limited Buffer Sizes
+4.4.2	4.4	Truncation of Language Tags
+4.5	4	Canonicalization of Language Tags
+4.6	4	Considerations for Private Use Subtags
+5		IANA Considerations
+5.1	5	Language Subtag Registry
+5.2	5	Extensions Registry
+6		Security Considerations
+7		Character Set Considerations
+8		Changes from RFC 4646
+9		References
+9.1	9	Normative References
+9.2	9	Informative References
+PRODUCTIONS
+PROVISIONS
+1	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC2119].
+2.1	MAY	Language tags MAY be used in documents and applications that use other encodings, so long as these encompass the relevant part of the US-ASCII repertoire.
+2.1.1	MUST NOT	At all times, language tags and their subtags, including private use and extensions, are to be treated as case insensitive: there exist conventions for the capitalization of some of the subtags, but these MUST NOT be taken to carry meaning.
+2.1.1	RECOMMENDED	The format of subtags in the registry is RECOMMENDED as the form to use in language tags.
+2.1.1	SHOULD	Implementers SHOULD specify a locale-neutral casing operation to ensure that case folding of subtags does not produce this value, which is illegal in language tags.
+2.2	MUST	Sequences of private use and extension subtags MUST occur at the end of the sequence of subtags and MUST NOT be interspersed with subtags defined elsewhere in this document.
+2.2.1	MAY	These codes MAY be used for non-registered primary language subtags (instead of using private use subtags following 'x-').
+2.2.1	MAY	Any language subtags of five to eight characters in length in the IANA registry were defined via the registration process in Section 3.5 and MAY be used to form the primary language subtag.
+2.2.1	MUST	Future registrations of this type are discouraged: an attempt to register any new proposed primary language MUST be made to the ISO 639 registration authority.
+2.2.1	MUST NOT	Other values MUST NOT be assigned to the primary subtag except by revision or update of this document.
+2.2.1	MUST NOT	In order to avoid instability in the canonical form of tags, if a two-character code is added to ISO 639-1 for a language for which a three-character code was already included in either ISO 639-2 or ISO 639-3, the two-character code MUST NOT be registered.
+2.2.2	RECOMMENDED	This primary language subtag is RECOMMENDED for forming the language tag.
+2.2.2	MUST	Extended language subtag records MUST include exactly one 'Prefix' field indicating an appropriate subtag or sequence of subtags for that extended language subtag.
+2.2.2	MUST	Extended language subtag records MUST include a 'Preferred- Value'.
+2.2.2	MUST	The 'Preferred-Value' and 'Subtag' fields MUST be identical.
+2.2.2	MUST NOT	Although the ABNF production 'extlang' permits up to three extended language tags in the language tag, extended language subtags MUST NOT include another extended language subtag in their 'Prefix'.
+2.2.3	MUST	Script subtags MUST follow any primary and extended language subtags and MUST precede any other type of subtag.
+2.2.3	MAY	These codes MAY be used for non- registered script values.
+2.2.3	MUST	There MUST be at most one script subtag in a language tag, and the script subtag SHOULD be omitted when it adds no distinguishing value to the tag or when the primary or extended language subtag's record in the subtag registry includes a 'Suppress-Script' field listing the applicable script subtag.
+2.2.4	MUST	Region subtags MUST follow any primary language, extended language, or script subtags and MUST precede any other type of subtag.
+2.2.4	MAY	These codes MAY be used for private use region subtags (instead of using a private use subtag sequence).
+2.2.4	MUST	UN numeric codes assigned to 'macro-geographical (continental)' or sub-regions MUST be registered in the registry.
+2.2.4	MUST NOT	UN numeric codes for 'economic groupings' or 'other groupings' MUST NOT be registered in the IANA registry and MUST NOT be used to form language tags.
+2.2.4	MUST	When ISO 3166-1 reassigns a code formerly used for one country or area to another country or area and that code already is present in the registry, the UN numeric code for that country or area MUST be registered in the registry as described in Section 3.4 and MUST be used to form language tags that represent the country or region for which it is defined (rather than the recycled ISO 3166-1 code).
+2.2.4	MUST NOT	UN numeric codes for countries or areas for which there is an associated ISO 3166-1 alpha-2 code in the registry MUST NOT be entered into the registry and MUST NOT be used to form language tags.
+2.2.4	MUST	Note that the ISO 3166-based subtag in the registry MUST actually be associated with the UN M.49 code in question.
+2.2.4	MAY	For historical reasons, the UN numeric code 830 (Channel Islands), which was not registered at the time this document was adopted and had, at that time, no corresponding ISO 3166-1 code, MAY be entered into the IANA registry via the process described in Section 3.5, provided no ISO 3166-1 code with that exact meaning has been previously registered.
+2.2.4	MUST NOT	All other UN numeric codes for countries or areas that do not have an associated ISO 3166-1 alpha-2 code MUST NOT be entered into the registry and MUST NOT be used to form language tags.
+2.2.4	MUST NOT	The alphanumeric codes in Appendix X of the UN document MUST NOT be entered into the registry and MUST NOT be used to form language tags.
+2.2.4	MUST	There MUST be at most one region subtag in a language tag and the region subtag MAY be omitted, as when it adds no distinguishing value to the tag.
+2.2.5	MUST	Variant subtags MUST follow any primary language, extended language, script, or region subtags and MUST precede any extension or private use subtag sequences.
+2.2.5	MAY	More than one variant MAY be used to form the language tag.
+2.2.5	MUST	Variant subtags MUST be registered with IANA according to the rules in Section 3.5 of this document before being used to form language tags.
+2.2.5	MUST	In order to distinguish variants from other types of subtags, registrations MUST meet the following length and content restrictions: 1.
+2.2.5	MUST	Variant subtags that begin with a letter (a-z, A-Z) MUST be at least five characters long.
+2.2.5	MUST	Variant subtags that begin with a digit (0-9) MUST be at least four characters long.
+2.2.5	MUST NOT	The same variant subtag MUST NOT be used more than once within a language tag.
+2.2.5	MAY	Variant subtag records in the Language Subtag Registry MAY include one or more 'Prefix' (Section 3.1.8) fields.
+2.2.5	SHOULD NOT	For example, the German orthographic variations '1996' and '1901' SHOULD NOT be used in the same tag, as they represent the dates of different spelling reforms.
+2.2.5	SHOULD	A variant that can meaningfully be used in combination with another variant SHOULD include a 'Prefix' field in its registry record that lists that other variant.
+2.2.6	MUST	An extension MUST follow at least a primary language subtag.
+2.2.6	MUST	The singleton MUST be one allocated to a registration authority via the mechanism described in Section 3.7 and MUST NOT be the letter 'x', which is reserved for private use subtag sequences.
+2.2.6	MUST	Each singleton subtag MUST appear at most one time in each tag (other than as a private use subtag).
+2.2.6	MUST NOT	That is, singleton subtags MUST NOT be repeated.
+2.2.6	MUST	Extension subtags MUST meet whatever requirements are set by the document that defines their singleton prefix and whatever requirements are provided by the maintaining authority.
+2.2.6	MUST	Each extension subtag MUST be from two to eight characters long and consist solely of letters or digits, with each subtag separated by a single '-'.
+2.2.6	MUST	Each singleton MUST be followed by at least one extension subtag.
+2.2.6	MUST	Extension subtags MUST follow all primary language, extended language, script, region, and variant subtags in a tag and MUST precede any private use subtag sequences.
+2.2.6	SHOULD	In the event that more than one extension appears in a single tag, the tag SHOULD be canonicalized as described in Section 4.5, by ordering the various extension sequences into case-insensitive ASCII order.
+2.2.7	MUST	Private use subtags MUST conform to the format and content constraints defined in the ABNF for all subtags; that is, they MUST consist solely of letters and digits and not exceed eight characters in length.
+2.2.7	MUST	Private use subtags MUST follow all primary language, extended language, script, region, variant, and extension subtags in the tag.
+2.2.7	MUST	Another way of saying this is that all subtags following the singleton 'x' MUST be considered private use.
+2.2.7	MAY	A tag MAY consist entirely of private use subtags.
+2.2.7	RECOMMENDED	Private use subtags are NOT RECOMMENDED where alternatives exist or for general interchange.
+2.2.9	MUST NOT	Users MUST NOT assign language tags that use subtags that do not appear in the registry other than in private use sequences (such as the subtag 'personal' in the tag "en-x- personal").
+3.1.1	MUST	The text in each field MUST be in Unicode Normalization Form C (NFC).
+3.1.1	MUST NOT	In any event, there MUST NOT be breaks inside a multibyte UTF-8 sequence or in the middle of a combining character sequence.
+3.1.2	MUST NOT	Field-names MUST NOT occur more than once per record, with the exception of the 'Description', 'Comments', and 'Prefix' fields.
+3.1.2	MUST	Each record MUST contain at least one of each of the following fields: o 'Type' * Type's field-body MUST consist of one of the following strings: "language", "extlang", "script", "region", "variant", "grandfathered", and "redundant"; it denotes the type of tag or subtag.
+3.1.2	MUST	This field MUST appear in all records whose 'Type' has one of these values: "language", "extlang", "script", "region", or "variant".
+3.1.2	MUST	This field MUST appear in all records whose 'Type' has one of these values: "grandfathered" or "redundant".
+3.1.2	MAY	Each record MAY also contain the following fields: o 'Deprecated' * Deprecated's field-body contains the date the record was deprecated.
+3.1.2	RECOMMENDED	o 'Prefix' * Prefix's field-body contains a valid language tag that is RECOMMENDED as one possible prefix to this record's subtag.
+3.1.2	MAY	This field MAY appear in records whose 'Type' field-body is either 'extlang' or 'variant' (it MUST NOT appear in any other record type).
+3.1.2	SHOULD NOT	o 'Suppress-Script' * Suppress-Script's field-body contains a script subtag that SHOULD NOT be used to form language tags with the associated primary or extended language subtag.
+3.1.2	MUST	This field MUST appear only in records whose 'Type' field-body is 'language' or 'extlang'.
+3.1.2	MUST	This field MUST appear only in records whose 'Type' field-body is either 'language' or 'extlang'.
+3.1.2	SHOULD	Future versions of this document might add additional fields to the registry; implementations SHOULD ignore fields found in the registry that are not defined in this document.
+3.1.4	MUST	The 'Subtag' field-body MUST follow the casing conventions described in Section 2.1.1.
+3.1.4	MUST	All subtags use lowercase letters in the field- body, with two exceptions: Subtags whose 'Type' field is 'script' (in other words, subtags defined by ISO 15924) MUST use titlecase.
+3.1.4	MUST	Subtags whose 'Type' field is 'region' (in other words, the non- numeric region subtags defined by ISO 3166-1) MUST use all uppercase.
+3.1.4	MUST	The 'Tag' field-body MUST be formatted according to the rules described in Section 2.1.1.
+3.1.5	MAY	The 'Description' field MAY appear more than once per record.
+3.1.5	MAY	The 'Description' field MAY include the full range of Unicode characters.
+3.1.5	MUST	At least one of the 'Description' fields MUST be written or transcribed into the Latin script; additional 'Description' fields MAY be in any script or language.
+3.1.5	SHOULD	Descriptions SHOULD contain all and only that information necessary to distinguish one subtag from others with which it might be confused.
+3.1.5	MAY	The source standard's descriptions MAY be edited or modified, either prior to insertion or via the registration process, and additional or extraneous descriptions omitted or removed.
+3.1.5	MUST	Each 'Description' field MUST be unique within the record in which it appears, and formatting variations of the same description SHOULD NOT occur in that specific record.
+3.1.5	MUST	To help ensure that users do not become confused about which subtag to use, 'Description' fields assigned to a record of any specific type ('language', 'extlang', 'script', and so on) MUST be unique within that given record type with the following exception: if a particular 'Description' field occurs in multiple records of a given type, then at most one of the records can omit the 'Deprecated' field.
+3.1.5	MUST	All deprecated records that share a 'Description' MUST have the same 'Preferred-Value', and all non-deprecated records MUST be that 'Preferred-Value'.
+3.1.5	MAY	When creating or updating a record due to the action of one of the source standards, the Language Subtag Reviewer MAY edit descriptions to correct irregularities in formatting (such as misspellings, inappropriate apostrophes or other punctuation, or excessive or missing spaces) prior to submitting the proposed record to the ietf-languages@iana.org list for consideration.
+3.1.6	MAY	The field 'Deprecated' contains the date the record was deprecated and MAY be added, changed, or removed from any record via the maintenance process described in Section 3.3 or via the registration process described in Section 3.5.
+3.1.6	SHOULD NOT	Although valid in language tags, subtags and tags with a 'Deprecated' field are deprecated, and validating processors SHOULD NOT generate these subtags.
+3.1.7	RECOMMENDED	In cases where the subtag or tag also has a 'Deprecated' field, then the 'Preferred-Value' is RECOMMENDED as the best choice to represent the value of this record when selecting a language tag.
+3.1.7	MUST	Records other than those of type 'extlang' that contain a 'Preferred- Value' field MUST also have a 'Deprecated' field.
+3.1.7	MAY	An implementation MAY ignore these preferred value mappings, although if it ignores the mapping, it SHOULD do so consistently.
+3.1.7	SHOULD	It SHOULD also treat the 'Preferred-Value' as equivalent to the mapped item.
+3.1.7	MAY	A 'Preferred-Value' MAY be added to, changed, or removed from records according to the rules in Section 3.3.
+3.1.7	RECOMMENDED	The 'Preferred-Value' fields in records of type "grandfathered" and "redundant" each contain an "extended language range" [RFC4647] that is strongly RECOMMENDED for use in place of the record's value.
+3.1.7	SHOULD	For example, if an ISO 3166-1 region code is deprecated in favor of another code, that SHOULD result in the addition of a 'Preferred-Value' field.
+3.1.7	MUST	Changes to one subtag can affect other subtags as well: when proposing changes to the registry, the Language Subtag Reviewer MUST review the registry for such effects and propose the necessary changes using the process in Section 3.5, although anyone MAY request such changes.
+3.1.7	MUST	If 'YY' later changes to have a 'Preferred-Value' of 'ZZ', then the 'Preferred-Value' for 'XX' MUST also change to be 'ZZ'.
+3.1.7	SHOULD	The later addition of a corresponding language code in ISO 639 SHOULD result in the addition of a 'Preferred-Value' for 'dialect'.
+3.1.8	RECOMMENDED	The field 'Prefix' contains a valid language tag that is RECOMMENDED as one possible prefix to this record's subtag, perhaps with other subtags.
+3.1.8	SHOULD	That is, when including an extended language or a variant subtag that has at least one 'Prefix' in a language tag, the resulting tag SHOULD match at least one of the subtag's 'Prefix' fields using the "Extended Filtering" algorithm (see [RFC4647]), and each of the subtags in that 'Prefix' SHOULD appear before the subtag itself.
+3.1.8	MUST	The 'Prefix' field MUST appear exactly once in a record of type 'extlang'.
+3.1.8	MAY	The 'Prefix' field MAY appear multiple times (or not at all) in records of type 'variant'.
+3.1.8	MAY	Additional fields of this type MAY be added to a 'variant' record via the registration process, provided the 'variant' record already has at least one 'Prefix' field.
+3.1.8	SHOULD	This indicates not only that '1994' is appropriate to use with each of these five Resian variant subtags ('rozaj', 'biske', 'njiva', 'osojs', and 'solba'), but also that it SHOULD appear following any of these variants in a tag.
+3.1.8	MUST NOT	If a record includes no 'Prefix' field, a 'Prefix' field MUST NOT be added to the record at a later date.
+3.1.8	MAY	Otherwise, changes (additions, deletions, or modifications) to the set of 'Prefix' fields MAY be registered, as long as they strictly widen the range of language tags that are recommended.
+3.1.8	MUST NOT	The field-body of the 'Prefix' field MUST NOT conflict with any 'Prefix' already registered for a given record.
+3.1.9	MUST	The field 'Suppress-Script' MUST appear only in records whose 'Type' field-body is either 'language' or 'extlang'.
+3.1.9	MUST NOT	This field MUST NOT appear more than one time in a record.
+3.1.9	SHOULD NOT	The subtag for such a script therefore adds no distinguishing information to a language tag and thus SHOULD NOT be used for most documents in that language.
+3.1.10	MAY	'Macrolanguage' fields MAY be added or removed via the normal registration process whenever ISO 639-3 defines new values or withdraws old values.
+3.1.10	MAY	Macrolanguages are informational, and MAY be removed or changed if ISO 639-3 changes the values.
+3.1.11	MAY	The 'Scope' field MAY appear in records of type 'language' or 'extlang'.
+3.1.11	MAY	The 'Scope' field MAY be added, modified, or removed via the registration process, provided the change mirrors changes made by ISO 639 to the assignment's classification.
+3.1.12	MAY	The field 'Comments' contains additional information about the record and MAY appear more than once per record.
+3.1.12	MAY	The field-body MAY include the full range of Unicode characters and is not restricted to any particular script.
+3.1.12	MAY	This field MAY be inserted or changed via the registration process, and no guarantee of stability is provided.
+3.2	MAY	The Language Subtag Reviewer MAY delegate list moderation and other clerical duties as needed.
+3.2	MAY	The subsequent performance or decisions of the Language Subtag Reviewer MAY be appealed to the IESG under the same rules as other IETF decisions (see [RFC2026]).
+3.3	MUST	Maintenance of the registry requires that, as codes are assigned or withdrawn by ISO 639, ISO 15924, ISO 3166, and UN M.49, the Language Subtag Reviewer MUST evaluate each change and determine the appropriate course of action according to the rules in this document.
+3.3	MAY	If a change to one of these standards takes place and the Language Subtag Reviewer does not do this in a timely manner, then any interested party MAY submit the form.
+3.3	MUST	Phillips & Davis Best Current Practice [Page 35] RFC 5646 Language Tags September 2009 The Language Subtag Reviewer MUST ensure that new subtags meet the requirements elsewhere in this document (and most especially in Section 3.4) or submit an appropriate registration form for an alternate subtag as described in that section.
+3.3	MUST	Each individual subtag affected by a change MUST be sent to the ietf-languages@iana.org list with its own registration form and in a separate message.
+3.4	MUST	Assignments to the IANA Language Subtag Registry MUST follow the following stability rules: 1.
+3.4	MUST NOT	Values in the fields 'Type', 'Subtag', 'Tag', and 'Added' MUST NOT be changed and are guaranteed to be stable over time.
+3.4	MAY	Values in the fields 'Preferred-Value' and 'Deprecated' MAY be added, altered, or removed via the registration process.
+3.4	SHOULD	These changes SHOULD be limited to changes necessary to mirror changes in one of the underlying standards (ISO 639, ISO 15924, ISO 3166-1, or UN M.49) and typically alteration or removal of a 'Preferred-Value' is limited specifically to region codes.
+3.4	MUST NOT	Values in the 'Description' field MUST NOT be changed in a way that would invalidate any existing tags.
+3.4	MAY	The description MAY be broadened somewhat in scope, changed to add information, or adapted to the most common modern usage.
+3.4	MAY	Values in the field 'Prefix' MAY be added to existing records of type 'variant' via the registration process, provided the 'variant' already has at least one 'Prefix'.
+3.4	SHALL NOT	A 'Prefix' field SHALL NOT be registered for any 'variant' that has no existing 'Prefix' field.
+3.4	MAY	If a prefix is added to a variant record, 'Comment' fields MAY be used to explain different usages with the various prefixes.
+3.4	MAY	Values in the field 'Prefix' in records of type 'variant' MAY also be modified, so long as the modifications broaden the set of prefixes.
+3.4	MAY	That is, a prefix MAY be replaced by one of its own prefixes.
+3.4	MUST NOT	Values in the field 'Prefix' in records of type 'extlang' MUST NOT be added, modified, or removed.
+3.4	MUST NOT	The field 'Prefix' MUST NOT be removed from any record in which it appears.
+3.4	SHOULD	This field SHOULD be included in the initial registration of any records of type 'variant' and MUST be included in any records of type 'extlang'.
+3.4	MAY	The field 'Comments' MAY be added, changed, modified, or removed via the registration process or any of the processes or considerations described in this section.
+3.4	MAY	The field 'Suppress-Script' MAY be added or removed via the registration process.
+3.4	MAY	The field 'Macrolanguage' MAY be added or removed via the registration process, but only in response to changes made by ISO 639.
+3.4	MAY	The field 'Scope' MAY be added or removed from a primary or extended language subtag after initial registration, and it MAY be modified in order to match any changes made by ISO 639.
+3.4	MUST	Changes to the 'Scope' field MUST mirror changes made by ISO 639.
+3.4	MUST	Codes that have a defined 'macrolanguage' mapping at the time of their registration MUST contain a 'Macrolanguage' field.
+3.4	MAY	Codes assigned by ISO 639-3 MAY also be considered for an extended language subtag registration.
+3.4	MUST	Note that they MUST be assigned a primary language subtag record of type 'language' even when an 'extlang' record is proposed.
+3.4	SHOULD	If a language has a macrolanguage mapping, and that macrolanguage has other encompassed languages that are assigned extended language subtags, then the new language SHOULD have an 'extlang' record assigned to it as well.
+3.4	SHOULD NOT	'Extlang' records SHOULD NOT be created for languages if other languages encompassed by the macrolanguage do not also include 'extlang' records.
+3.4	SHOULD	Sign languages SHOULD have an 'extlang' record with a 'Prefix' of 'sgn'.
+3.4	MUST NOT	'Extlang' records MUST NOT be created for items already in the registry.
+3.4	MUST	Extended language subtag records MUST include the fields 'Prefix' and 'Preferred-Value' with field values assigned as described in Section 2.2.2.
+3.4	MUST	A 'Deprecated' field containing the date of withdrawal MUST be added to the record.
+3.4	MAY	If a new record of the same type is added that represents a replacement value, then a 'Preferred-Value' field MAY also be added.
+3.4	MAY	The registration process MAY be used to add comments about the withdrawal of the code by the respective standard.
+3.4	MUST NOT	Codes assigned by ISO 639, ISO 15924, or ISO 3166-1 that conflict with existing subtags of the associated type, including subtags that are deprecated, MUST NOT be entered into the registry.
+3.4	SHALL	For ISO 639 codes, if the newly assigned code's meaning is not represented by a subtag in the IANA registry, the Language Subtag Reviewer, as described in Section 3.5, SHALL prepare a proposal for entering in the IANA registry, as soon as practical, a registered language subtag as an alternate value for the new code.
+3.4	MUST	The form of the registered language subtag will be at the discretion of the Language Subtag Reviewer and MUST conform to other restrictions on language subtags in this document.
+3.4	MAY	For all subtags whose meaning is derived from an external standard (that is, by ISO 639, ISO 15924, ISO 3166-1, or UN M.49), if a new meaning is assigned to an existing code and the new meaning broadens the meaning of that code, then the meaning for the associated subtag MAY be changed to match.
+3.4	MUST NOT	Phillips & Davis Best Current Practice [Page 39] RFC 5646 Language Tags September 2009 The meaning of a subtag MUST NOT be narrowed, however, as this can result in an unknown proportion of the existing uses of a subtag becoming invalid.
+3.4	SHALL	For ISO 15924 codes, if the newly assigned code's meaning is not represented by a subtag in the IANA registry, the Language Subtag Reviewer, as described in Section 3.5, SHALL prepare a proposal for entering in the IANA registry, as soon as practical, a registered variant subtag as an alternate value for the new code.
+3.4	MUST	The form of the registered variant subtag will be at the discretion of the Language Subtag Reviewer and MUST conform to other restrictions on variant subtags in this document.
+3.4	MAY	A comment MAY be added to the existing region subtag indicating the relationship to the new ISO 3166-1 code.
+3.4	SHALL	For ISO 3166-1 codes, if the newly assigned code's meaning is associated with a UN M.49 code that is not represented by an existing region subtag, then the Language Subtag Reviewer, as described in Section 3.5, SHALL prepare a proposal for entering the appropriate UN M.49 country code as an entry in the IANA registry.
+3.4	SHALL	For ISO 3166-1 codes, if there is no associated UN numeric code, then the Language Subtag Reviewer SHALL petition the UN to create one.
+3.4	SHALL	If there is no response from the UN within 90 days of the request being sent, the Language Subtag Reviewer SHALL prepare a proposal for entering in the IANA registry, as soon as practical, a registered variant subtag as an alternate value for the new code.
+3.4	MUST	The form of the registered variant subtag will be at the discretion of the Language Subtag Reviewer and MUST conform to other restrictions on variant subtags in this document.
+3.4	MUST NOT	UN M.49 country or area codes for which there is no corresponding ISO 3166-1 code MUST NOT be registered, except as a surrogate for an ISO 3166-1 code that is blocked from registration by an existing subtag.
+3.4	SHALL	Phillips & Davis Best Current Practice [Page 40] RFC 5646 Language Tags September 2009 If such a code becomes necessary, then the maintenance agency for ISO 3166-1 SHALL first be petitioned to assign a code to the region.
+3.4	MUST NOT	So the set of redundant and grandfathered tags is now permanent and immutable: new entries of either type MUST NOT be added and existing entries MUST NOT be removed.
+3.4	SHALL NOT	The 'variant- like' subtags in the grandfathered registrations SHALL NOT be registered in the future, even with a similar or identical meaning.
+3.5	MUST	The procedure given here MUST be used by anyone who wants to use a subtag not currently in the IANA Language Subtag Registry or who wishes to add, modify, update, or remove information in existing records as permitted by this document.
+3.5	MUST	Phillips & Davis Best Current Practice [Page 42] RFC 5646 Language Tags September 2009 The subtag registration form MUST be sent to .
+3.5	MUST	If modifications are made to the request during the course of the registration process (such as corrections to meet the requirements in Section 3.1 or to make the 'Description' fields unique for the given record type), the modified form MUST also be sent to at least one week prior to submission to IANA.
+3.5	MUST	Before forwarding any registration to IANA, the Language Subtag Reviewer MUST ensure that all requirements in this document are met.
+3.5	MUST	The Reviewer MUST also ensure that an appropriate File-Date record is included in the request, to assist IANA when updating the registry (see Section 5.1).
+3.5	SHOULD	Registration requests SHOULD use the UTF-8 encoding for consistency and clarity.
+3.5	MAY	However, since some mail clients do not support this encoding, other encodings MAY be used for the registration request.
+3.5	MUST	All records of type 'extlang' MUST, therefore, contain a 'Prefix' field at the time of registration.
+3.5	MUST	This 'Prefix' field can never be altered or removed, and requests to do so MUST be rejected.
+3.5	SHOULD	Variant Phillips & Davis Best Current Practice [Page 43] RFC 5646 Language Tags September 2009 registration requests SHOULD include at least one 'Prefix' field in the registration form.
+3.5	MUST	Requests to assign an additional record of a given type with an existing subtag value MUST be rejected.
+3.5	MAY	Additional 'Prefix' fields MAY be added by filing an additional registration form.
+3.5	MUST	In that form, the "Any other relevant information:" field MUST indicate that it is the addition of a prefix.
+3.5	SHOULD	Requests to add a 'Prefix' field to a variant subtag that imply a different semantic meaning SHOULD be rejected.
+3.5	SHOULD	A separate subtag SHOULD be proposed instead.
+3.5	MUST	Requests to add a 'Prefix' to a variant subtag that has no current 'Prefix' field MUST be rejected.
+3.5	MUST	The 'Description' fields provided in the request MUST contain at least one description written or transcribed into the Latin script; the request MAY also include additional 'Description' fields in any script or language.
+3.5	SHOULD	It also doesn't have to be in any particular language, but SHOULD be both suitable and sufficient to identify the item in the record.
+3.5	MUST	If this occurs in an independent registration request, the Language Subtag Reviewer MUST resubmit the record to , treating it as a modification of Phillips & Davis Best Current Practice [Page 44] RFC 5646 Language Tags September 2009 a request due to discussion, as described in Section 3.5, unless the request's sole purpose is to introduce a duplicate 'Description' field, in which case the request SHALL be rejected.
+3.5	MUST	Soon after the two-week review period has passed, the Language Subtag Reviewer MUST take one of the following actions: o Explicitly accept the request and forward the form containing the record to be inserted or modified to according to the procedure described in Section 3.3.
+3.5	MUST	o Explicitly reject the request because of significant objections raised on the list or due to problems with constraints in this document (which MUST be explicitly cited).
+3.5	MUST	After each two-week increment, the Language Subtag Reviewer MUST indicate on the list whether the registration has been accepted, rejected, or extended.
+3.5	MAY	Note that the Language Subtag Reviewer MAY raise objections on the list if he or she so desires.
+3.5	MUST	The important thing is that the objection MUST be made publicly.
+3.5	MAY	The applicant, Language Subtag Reviewer, or others MAY submit a modified version of the completed registration form, which will be considered in lieu of the original request with the explicit approval of the applicant.
+3.5	MUST	Such changes do not restart the two-week discussion period, although an application containing the final record submitted to IANA MUST appear on the list at least one week prior to the Language Subtag Reviewer forwarding the record to IANA.
+3.5	MAY	The applicant MAY modify a rejected application with more appropriate or additional information and submit it again; this starts a new two- week comment period.
+3.5	SHALL NOT	Registrations initiated due to the provisions of Section 3.3 or Section 3.4 SHALL NOT be rejected altogether (since they have to ultimately appear in the registry) and SHOULD be completed as quickly as possible.
+3.5	MAY	The Language Subtag Reviewer MAY reject a specific version of the form, but MUST propose a suitable replacement, extending the review period as described above, until the form is in a format worthy of the reviewer's approval and meets with rough consensus of the list.
+3.5	MAY	Decisions made by the Language Subtag Reviewer MAY be appealed to the IESG [RFC2028] under the same rules as other IETF decisions [RFC2026].
+3.5	MAY	In most cases, reference to an authoritative grammar or dictionary of that language will be useful; in cases where no such work exists, other well-known works describing that language or in that language MAY be appropriate.
+3.6	MAY	Possibilities for registration of subtags or information about subtags include: o Primary language subtags for languages not listed in ISO 639 that are not variants of any listed or registered language MAY be registered.
+3.6	MUST	Before attempting to register a language subtag, there MUST be an attempt to register the language Phillips & Davis Best Current Practice [Page 46] RFC 5646 Language Tags September 2009 with ISO 639.
+3.6	MUST NOT	Subtags MUST NOT be registered for languages defined by codes that exist in ISO 639-1, ISO 639-2, or ISO 639-3; that are under consideration by the ISO 639 registration authorities; or that have never been attempted for registration with those authorities.
+3.6	MAY	o Dialect or other divisions or variations within a language, its orthography, writing system, regional or historical usage, transliteration or other transformation, or distinguishing variation MAY be registered as variant subtags.
+3.6	MUST	Subtags proposed for registration that would cause all or part of a grandfathered tag to become redundant but whose meaning conflicts with or alters the meaning of the grandfathered tag MUST be rejected.
+3.7	SHALL	This policy requires the development of an RFC, which SHALL define the name, purpose, processes, and procedures for maintaining the subtags.
+3.7	MUST	The maintaining or registering authority, including name, contact email, discussion list email, and URL location of the registry, MUST be indicated clearly in the RFC.
+3.7	MUST	The RFC MUST specify or include each of the following: o The specification MUST reference the specific version or revision of this document that governs its creation and MUST reference this section of this document.
+3.7	MUST	o The specification and all subtags defined by the specification MUST follow the ABNF and other rules for the formation of tags and subtags as defined in this document.
+3.7	MUST	In particular, it MUST Phillips & Davis Best Current Practice [Page 49] RFC 5646 Language Tags September 2009 specify that case is not significant and that subtags MUST NOT exceed eight characters in length.
+3.7	MUST	o The specification MUST specify a canonical representation.
+3.7	MUST	o The specification of valid subtags MUST be available over the Internet and at no cost.
+3.7	MUST	o The specification MUST be in the public domain or available via a royalty-free license acceptable to the IETF and specified in the RFC.
+3.7	MUST	o The specification MUST be versioned, and each version of the specification MUST be numbered, dated, and stable.
+3.7	MUST	o The specification MUST be stable.
+3.7	MUST NOT	That is, extension subtags, once defined by a specification, MUST NOT be retracted or change in meaning in any substantial way.
+3.7	MUST	o The specification MUST include, in a separate section, the registration form reproduced in this section (below) to be used in registering the extension upon publication as an RFC.
+3.7	MUST	o IANA MUST be informed of changes to the contact information and URL for the specification.
+3.7	MUST	This registry MUST use the record-jar format described by the ABNF in Section 3.1.1.
+3.7	MUST	Upon publication of an extension as an RFC, the maintaining authority defined in the RFC MUST forward this registration form to , who MUST forward the request to .
+3.7	MUST	The maintaining authority of the extension MUST maintain the accuracy of the record by sending an updated full copy of the record to with the subject line "LANGUAGE TAG EXTENSION UPDATE" whenever content changes.
+3.7	MAY	Only the 'Comments', 'Contact_Email', 'Mailing_List', and 'URL' fields MAY be modified in these updates.
+3.7	MAY	Failure to maintain this record, maintain the corresponding registry, or meet other conditions imposed by this section of this document MAY be appealed to the IESG [RFC2028] under the same rules as other IETF decisions (see [RFC2026]) and MAY result in the authority to maintain the extension being withdrawn or reassigned by the IESG.
+3.7	SHOULD	The Internet-Draft submitted to define the extension SHOULD specify which letter or digit to use, although the IESG MAY change the assignment when approving the RFC.
+3.7	OPTIONAL	'Comments' is an OPTIONAL field and MAY contain a broader description of the extension.
+3.7	SHOULD	Extension authors SHOULD avoid subtag relationships or canonicalization mechanisms that interfere with matching or with length restrictions that sometimes exist in common protocols where the extension is used.
+3.7	MAY	In particular, applications MAY truncate the subtags in doing matching or in fitting into limited lengths, so it is RECOMMENDED that the most significant information be in the most significant (left-most) subtags and that the specification gracefully handle truncated subtags.
+3.7	RECOMMENDED	When a language tag is to be used in a specific, known protocol, it is RECOMMENDED that the language tag not contain extensions not supported by that protocol.
+3.7	MAY	In addition, note that some protocols MAY impose upper limits on the length of the strings used to store or transport the language tag.
+3.8	MUST	Registrations that are in process under the rules defined in [RFC4646] when this document is adopted MUST be completed under the rules contained in this document.
+4.1	RECOMMENDED	It is strongly RECOMMENDED that users not define their own rules for language tag choice.
+4.1	MUST	Standards, protocols, and applications that reference this document normatively but apply different rules to the ones given in this section MUST specify how language tag selection varies from the guidelines given here.
+4.1	SHOULD	A subtag SHOULD only be used when it adds useful distinguishing information to the tag.
+4.1	SHOULD	In particular, users and implementations SHOULD follow the 'Prefix' and 'Suppress-Script' fields in the registry (defined in Section 3.1): these fields provide guidance on when specific additional subtags SHOULD be used or avoided in a language tag.
+4.1	SHOULD	The choice of subtags used to form a language tag SHOULD follow these guidelines: 1.
+4.1	SHOULD NOT	The script subtag SHOULD NOT be used to form language tags unless the script adds some distinguishing information to the tag.
+4.1	SHOULD NOT	The field 'Suppress-Script' in the primary or extended language record in the registry indicates script subtags that do not add distinguishing information for most applications; this field Phillips & Davis Best Current Practice [Page 54] RFC 5646 Language Tags September 2009 defines when users SHOULD NOT include a script subtag with a particular primary language subtag.
+4.1	SHOULD	If a tag or subtag has a 'Preferred-Value' field in its registry entry, then the value of that field SHOULD be used to form the language tag in preference to the tag or subtag in which the preferred value appears.
+4.1	MAY	A subtag for a language collection is Phillips & Davis Best Current Practice [Page 55] RFC 5646 Language Tags September 2009 always preferred to less specific alternatives such as 'mul' and 'und' (see below), and a subtag representing a language collection MAY be used when more specific language information is not available.
+4.1	SHOULD NOT	* For example, collections are interpreted inclusively, so the subtag 'gem' (Germanic languages) could, but SHOULD NOT, be used with content that would be better tagged with "en" (English), "de" (German), or "gsw" (Swiss German, Alemannic).
+4.1	SHOULD NOT	Language tags SHOULD NOT incorporate these subtags as a prefix, unless the additional information conveys some value to the application.
+4.1	SHOULD NOT	This subtag SHOULD NOT be used when a list of languages or individual tags for each content element can be used instead.
+4.1	SHOULD NOT	This subtag SHOULD NOT be used unless a language tag is required and language information is not available or cannot be determined.
+4.1	MAY	The 'und' subtag MAY also be useful when matching language tags in certain situations.
+4.1	SHOULD NOT	This subtag SHOULD NOT be used.
+4.1	SHOULD	Variants SHOULD only be used with subtags that appear in one of these 'Prefix' fields.
+4.1	SHOULD	If a variant lists a second variant in one of its 'Prefix' fields, the first variant SHOULD appear directly after the second variant in any language tag where both occur.
+4.1	SHOULD	General purpose variants (those with no 'Prefix' fields at all) SHOULD appear after any other variant subtags.
+4.1	SHOULD NOT	It SHOULD NOT be used except as a means of labeling the default content for applications or protocols that require default language content to be labeled with that specific tag.
+4.1	MAY	It MAY also be used by an application or protocol to identify when the default language content is being returned.
+4.1.1	SHOULD	The more specific encompassed language subtag SHOULD be used to form the language tag, although either the macrolanguage's primary language subtag or the encompassed language's subtag MAY be used.
+4.1.1	MAY	Applications MAY use macrolanguage information to improve matching or language negotiation.
+4.1.2	SHOULD	This presents a choice of language tags where previously none existed: o Each encompassed language's subtag SHOULD be used as the primary language subtag.
+4.1.2	MAY	o If compatibility is desired or needed, the encompassed subtag MAY be used as an extended language subtag.
+4.1.2	MAY	o The macrolanguage or prefixing subtag MAY still be used to form the tag instead of the more specific encompassed language subtag.
+4.4.1	MAY	A conformant implementation or specification MAY refuse to support the storage of language tags that exceed a specified length.
+4.4.1	SHOULD	Any such limitation SHOULD be clearly documented, and such documentation SHOULD include what happens to longer tags (for example, whether an error value is generated or the language tag is truncated).
+4.4.1	SHOULD NOT	The considerations for assigning a buffer limit are: Implementations SHOULD NOT truncate language tags unless the meaning of the tag is purposefully being changed, or unless the tag does not fit into a limited buffer size specified by a protocol for storage or transmission.
+4.4.1	SHOULD	Implementations SHOULD warn the user when a tag is truncated since truncation changes the semantic meaning of the tag.
+4.4.1	SHOULD	Implementations of protocols or specifications that are space constrained but do not have a fixed limit SHOULD use the longest possible tag in preference to truncation.
+4.4.1	MUST	Protocols or specifications that specify limited buffer sizes for language tags MUST allow for language tags of at least 35 characters.
+4.4.2	SHOULD	Truncation of a language tag alters the meaning of the tag, and thus SHOULD be avoided.
+4.4.2	MUST NOT	Such truncation MUST NOT permit a subtag to be chopped off in the middle or the formation of invalid tags (for example, one ending with the "-" character).
+4.4.2	MUST	This means that applications or protocols that truncate tags MUST do so by progressively removing subtags along with their preceding "-" from the right side of the language tag until the tag is short enough for the given buffer.
+4.4.2	MUST	If the resulting tag ends with a single- character subtag, that subtag and its preceding "-" MUST also be removed.
+4.5	SHOULD	Since a particular language tag can be used by many processes, language tags SHOULD always be created or generated in canonical form.
+4.5	MUST	All comparisons MUST be performed in a case-insensitive manner.
+4.5	MAY	When performing canonicalization of language tags, processors MAY regularize the case of the subtags (that is, this process is OPTIONAL), following the case used in the registry (see Section 2.1.1).
+4.5	MAY	Phillips & Davis Best Current Practice [Page 67] RFC 5646 Language Tags September 2009 If more than one variant appears within a tag, processors MAY reorder the variants to obtain better matching behavior or more consistent presentation.
+4.5	SHOULD	Reordering of the variants SHOULD follow the recommendations for variant ordering in Section 4.1.
+4.5	SHOULD NOT	However, tags that include these values SHOULD NOT be selected by users or generated by implementations.
+4.5	MUST	An extension MUST define any relationships that exist between the various subtags in the extension and thus MAY define an alternate canonicalization scheme for the extension's subtags.
+4.5	MAY	Extensions MAY define how the order of the extension's subtags is interpreted.
+4.5	SHOULD	However, extension specifications SHOULD be designed so that they are tolerant of the typical processes described in Section 3.7.
+4.6	MUST	Private use subtags, like all other subtags, MUST conform to the format and content constraints in the ABNF.
+4.6	MAY	The same subtags MAY be used with a different meaning under a separate private agreement.
+4.6	SHOULD NOT	They SHOULD NOT be used where alternatives exist and SHOULD NOT be used in content or protocols intended for general use.
+4.6	RECOMMENDED	These subtags are valid for use in forming language tags; they are RECOMMENDED over the 'x' singleton private use subtag sequences Phillips & Davis Best Current Practice [Page 68] RFC 5646 Language Tags September 2009 because they convey more information via their linkage to the language tag's inherent structure.
+5.1	SHALL	The date format SHALL be the "full- date" format of [RFC3339].
+5.1	SHALL	The date SHALL be the date on which that version of the registry was first published by IANA.
+5.1	SHALL	There SHALL be at most one version of the registry published in a day.
+5.1	MUST	The updated registry file MUST use the UTF-8 character encoding, and IANA MUST check the registry file for proper encoding.
+5.2	MAY	First, the IESG MAY request that new records be inserted into this registry from time to time.
+5.2	MUST	These requests MUST include the record to insert in the exact format described in Section 3.7.
+5.2	MAY	In addition, there MAY be occasional requests from the maintaining authority for a specific extension to update the contact information or URLs in the record.
+5.2	MUST	These requests MUST include the complete, updated record.
+5.2	SHOULD	IANA SHOULD take reasonable steps to ascertain that the request comes from the maintaining authority named in the record present in the registry.
+6	SHOULD NOT	Phillips & Davis Best Current Practice [Page 71] RFC 5646 Language Tags September 2009 To prevent denial-of-service attacks, applications SHOULD NOT depend on either the Language Subtag Registry or the Language Tag Extensions Registry being always accessible.
+6	MUST	Additionally, although the specification of valid subtags for an extension (see Section 3.7) MUST be available over the Internet, implementations SHOULD NOT mechanically depend on those sources being always accessible.
+8	SHOULD	Previously, this was only a recommendation ("SHOULD").
+9.2	MUST	Examples of Language Tags (Informative) Simple language subtag: de (German) fr (French) ja (Japanese) i-enochian (example of a grandfathered tag) Language subtag plus Script subtag: zh-Hant (Chinese written using the Traditional Chinese script) zh-Hans (Chinese written using the Simplified Chinese script) sr-Cyrl (Serbian written using the Cyrillic script) sr-Latn (Serbian written using the Latin script) Extended language subtags and their primary language subtag counterparts: zh-cmn-Hans-CN (Chinese, Mandarin, Simplified script, as used in China) cmn-Hans-CN (Mandarin Chinese, Simplified script, as used in China) zh-yue-HK (Chinese, Cantonese, as used in Hong Kong SAR) yue-HK (Cantonese Chinese, as used in Hong Kong SAR) Language-Script-Region: zh-Hans-CN (Chinese written using the Simplified script as used in mainland China) sr-Latn-RS (Serbian written using the Latin script as used in Serbia) Phillips & Davis Best Current Practice [Page 80] RFC 5646 Language Tags September 2009 Language-Variant: sl-rozaj (Resian dialect of Slovenian) sl-rozaj-biske (San Giorgio dialect of Resian dialect of Slovenian) sl-nedis (Nadiza dialect of Slovenian) Language-Region-Variant: de-CH-1901 (German as used in Switzerland using the 1901 variant [orthography]) sl-IT-nedis (Slovenian as used in Italy, Nadiza dialect) Language-Script-Region-Variant: hy-Latn-IT-arevela (Eastern Armenian written in Latin script, as used in Italy) Language-Region: de-DE (German for Germany) en-US (English as used in the United States) es-419 (Spanish appropriate for the Latin America and Caribbean region using the UN region code) Private use subtags: de-CH-x-phonebk az-Arab-x-AZE-derbend Private use registry values: x-whatever (private use using the singleton 'x') qaa-Qaaa-QM-x-southern (all private tags) de-Qaaa (German, with a private script) sr-Latn-QM (Serbian, Latin script, private region) sr-Qaaa-RS (Serbian, private script, for Serbia) Phillips & Davis Best Current Practice [Page 81] RFC 5646 Language Tags September 2009 Tags that use extensions (examples ONLY -- extensions MUST be defined by revision or update to this document, or by RFC): en-US-u-islamcal zh-CN-a-myext-x-private en-a-myext-b-another Some Invalid Tags: de-419-DE (two region tags) a-DE (use of a single-character subtag in primary position; note that there are a few grandfathered tags that start with "i-" that are valid) ar-a-aaa-b-bbb-a-ccc (two extensions with same single-letter prefix) Appendix B.
