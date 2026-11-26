@@ -70,7 +70,7 @@ bcp47:Coverage-5646-2-2-9 a cov:ClauseCoverage ;
 
 bcp47:Coverage-4647-2 a cov:ClauseCoverage ;
     cov:clauseNumber "4647:2" ; cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Matching is case-insensitive, and a wildcard matches a sequence of subtags. Those are procedures over the range productions in 4647:2.1 and 4647:2.2. This ontology does not declare an event class for a match." ;
+    cov:nonAxiomatizationRationale "Matching of a tag to a range is case-insensitive, and the asterisk matches any sequence of subtags. Comparison is a locale-neutral map of US-ASCII letters. OWL 2 DL class restrictions do not compute that map, and they do not test a wildcard against an open sequence of subtags. The range productions are 4647:2.1 and 4647:2.2. This ontology does not declare an event class for a match." ;
     rdfs:label "4647:2 coverage"@en .
 
 bcp47:Coverage-4647-2-1 a cov:ClauseCoverage ;
@@ -90,17 +90,17 @@ bcp47:Coverage-4647-2-3 a cov:ClauseCoverage ;
 
 bcp47:Coverage-4647-3-3-1 a cov:ClauseCoverage ;
     cov:clauseNumber "4647:3.3.1" ; cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Basic filtering walks a range against a tag from the left, and the single asterisk matches any tag. The walk is a procedure. The basic range production is 4647:2.1." ;
+    cov:nonAxiomatizationRationale "Basic filtering accepts a range when a case-insensitive comparison shows that the range equals the tag, or equals a prefix of the tag whose next character is a hyphen, and the single asterisk matches any tag. OWL 2 DL class restrictions do not compute that prefix comparison. The basic range production is 4647:2.1." ;
     rdfs:label "4647:3.3.1 coverage"@en .
 
 bcp47:Coverage-4647-3-3-2 a cov:ClauseCoverage ;
     cov:clauseNumber "4647:3.3.2" ; cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Extended filtering walks each subtag, and an asterisk matches a sequence in that position. The walk is a procedure. The extended range production is 4647:2.2. Verified erratum 8838 points the section 2.2 cross-reference here." ;
+    cov:nonAxiomatizationRationale "Extended filtering splits the range and the tag on the hyphen. The first subtags must be equal under the US-ASCII case map, or the range subtag must be an asterisk. Each later range subtag is equal to a tag subtag under that map, or the comparison skips tag subtags that are not singletons, and an asterisk outside the first position is ignored. OWL 2 DL class restrictions do not compute that case map or that skip along an open sequence of subtags. The extended range production is 4647:2.2. Verified erratum 8838 points the section 2.2 cross-reference here." ;
     rdfs:label "4647:3.3.2 coverage"@en .
 
 bcp47:Coverage-4647-3-4 a cov:ClauseCoverage ;
     cov:clauseNumber "4647:3.4" ; cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Lookup truncates the range from the right until a tag matches or the default remains. Truncation is a procedure over the tag and range classes." ;
+    cov:nonAxiomatizationRationale "Lookup removes subtags from the right of the range until the remainder equals a tag under the US-ASCII case map, and it removes a one-character subtag together with the subtag that follows it. When no remainder equals a tag, the default remains. OWL 2 DL class restrictions do not compute that truncation. The tag production is 5646:2.1 and the range productions are 4647:2.1 and 4647:2.2." ;
     rdfs:label "4647:3.4 coverage"@en .
 
 bcp47:Coverage-4647-3-4-1 a cov:ClauseCoverage ;
