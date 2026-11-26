@@ -1,0 +1,105 @@
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/bcp47#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-BCP 47 Language Tags competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. The grammar questions are positive entailments, asserted disjointness, or an inconsistency probe. The absence of a class on the spine is a check of that module, not an open-world question."@en .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/bcp47#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/bcp47#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-example-tag> a cq:Question ;
+    cq:id "example-tag-is-language-tag" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        ASK { bcp47:exampleEnLatnUs a bcp47:LanguageTag }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-private-singleton> a cq:Question ;
+    cq:id "private-use-singleton" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        ASK { bcp47:exampleXPrivate bcp47:hasSingleton bcp47:singletonX }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-wildcard> a cq:Question ;
+    cq:id "wildcard-is-language-range" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        ASK { bcp47:wildcardRange a bcp47:LanguageRange }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-defines> a cq:Question ;
+    cq:id "rfc5646-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { bcp47:rfc5646 markup:defines bcp47:languageTagLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-regular> a cq:Question ;
+    cq:id "regular-tag-is-langtag" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        ASK { bcp47:regular-zh-min-nan a bcp47:Langtag }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-disjoint-private> a cq:Question ;
+    cq:id "langtag-disjoint-private-use" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left bcp47:Langtag ;
+    cq:right bcp47:PrivateUseTag .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-disjoint-irregular> a cq:Question ;
+    cq:id "irregular-disjoint-langtag" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left bcp47:IrregularGrandfatheredTag ;
+    cq:right bcp47:Langtag .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#cq-probe-both> a cq:Question ;
+    cq:id "langtag-not-private-use" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+        bcp47:probeBoth a bcp47:Langtag , bcp47:PrivateUseTag .
+        """ .

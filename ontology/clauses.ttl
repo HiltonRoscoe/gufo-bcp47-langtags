@@ -1,0 +1,109 @@
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#clauses> a owl:Ontology ;
+    dc:title "gUFO-BCP 47 Language Tags clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the grammar phase. Numbers are prefixed by RFC so that 5646:2.1 and 4647:2.1 stay distinct. The provisions table keeps the extractor ids. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+bcp47:Clause-5646-2-1 a cov:Clause ;
+    cov:clauseNumber "5646:2.1" ; cov:clauseTitle "Syntax"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.1 Syntax"@en .
+
+bcp47:Clause-5646-2-1-1 a cov:Clause ;
+    cov:clauseNumber "5646:2.1.1" ; cov:clauseTitle "Formatting of Language Tags"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.1.1 Formatting of Language Tags"@en .
+
+bcp47:Clause-5646-2-2 a cov:Clause ;
+    cov:clauseNumber "5646:2.2" ; cov:clauseTitle "Language Subtag Sources and Interpretation"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2 Language Subtag Sources and Interpretation"@en .
+
+bcp47:Clause-5646-2-2-1 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.1" ; cov:clauseTitle "Primary Language Subtag"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.1 Primary Language Subtag"@en .
+
+bcp47:Clause-5646-2-2-2 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.2" ; cov:clauseTitle "Extended Language Subtags"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.2 Extended Language Subtags"@en .
+
+bcp47:Clause-5646-2-2-3 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.3" ; cov:clauseTitle "Script Subtag"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.3 Script Subtag"@en .
+
+bcp47:Clause-5646-2-2-4 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.4" ; cov:clauseTitle "Region Subtag"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.4 Region Subtag"@en .
+
+bcp47:Clause-5646-2-2-5 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.5" ; cov:clauseTitle "Variant Subtags"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.5 Variant Subtags"@en .
+
+bcp47:Clause-5646-2-2-6 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.6" ; cov:clauseTitle "Extension Subtags"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.6 Extension Subtags"@en .
+
+bcp47:Clause-5646-2-2-7 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.7" ; cov:clauseTitle "Private Use Subtags"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.7 Private Use Subtags"@en .
+
+bcp47:Clause-5646-2-2-8 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.8" ; cov:clauseTitle "Grandfathered and Redundant Registrations"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.8 Grandfathered and Redundant Registrations"@en .
+
+bcp47:Clause-5646-2-2-9 a cov:Clause ;
+    cov:clauseNumber "5646:2.2.9" ; cov:clauseTitle "Classes of Conformance"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5646:2.2.9 Classes of Conformance"@en .
+
+bcp47:Clause-4647-2 a cov:Clause ;
+    cov:clauseNumber "4647:2" ; cov:clauseTitle "The Language Range"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:2 The Language Range"@en .
+
+bcp47:Clause-4647-2-1 a cov:Clause ;
+    cov:clauseNumber "4647:2.1" ; cov:clauseTitle "Basic Language Range"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:2.1 Basic Language Range"@en .
+
+bcp47:Clause-4647-2-2 a cov:Clause ;
+    cov:clauseNumber "4647:2.2" ; cov:clauseTitle "Extended Language Range"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:2.2 Extended Language Range"@en .
+
+bcp47:Clause-4647-2-3 a cov:Clause ;
+    cov:clauseNumber "4647:2.3" ; cov:clauseTitle "The Language Priority List"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:2.3 The Language Priority List"@en .
+
+bcp47:Clause-4647-3-3-1 a cov:Clause ;
+    cov:clauseNumber "4647:3.3.1" ; cov:clauseTitle "Basic Filtering"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:3.3.1 Basic Filtering"@en .
+
+bcp47:Clause-4647-3-3-2 a cov:Clause ;
+    cov:clauseNumber "4647:3.3.2" ; cov:clauseTitle "Extended Filtering"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:3.3.2 Extended Filtering"@en .
+
+bcp47:Clause-4647-3-4 a cov:Clause ;
+    cov:clauseNumber "4647:3.4" ; cov:clauseTitle "Lookup"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:3.4 Lookup"@en .
+
+bcp47:Clause-4647-3-4-1 a cov:Clause ;
+    cov:clauseNumber "4647:3.4.1" ; cov:clauseTitle "Default Values"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4647:3.4.1 Default Values"@en .

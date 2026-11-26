@@ -1,0 +1,45 @@
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-BCP 47 Language Tags spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. The language-tag grammar is
+        ontology/grammar.ttl, which imports only this spine.
+
+        Reference decision, before any domain axiom. The queue edge is markup.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#. This spine does not
+        redeclare alignsWith. RFC 5646 (September 2009) and RFC 4647
+        (September 2006) are the subject editions and together are BCP 47.
+        Earlier tag editions (RFC 4646, RFC 3066, RFC 1766) are cited, not
+        imported. RFC 5234 and RFC 4234 are the cited ABNF editions and are
+        not imported. ISO 639, ISO 15924, ISO 3166-1, ISO/IEC 646, and
+        UN M.49 are cited code tables, not imports. This spine does not import
+        https://hiltonroscoe.com/ns/gufo/grove#,
+        https://hiltonroscoe.com/ns/gufo/xdm#,
+        https://hiltonroscoe.com/ns/gufo/xpath-functions#,
+        https://hiltonroscoe.com/ns/gufo/serialization#,
+        or https://hiltonroscoe.com/ns/gufo/citation#.
+        The full row for each construct is the comment on the grammar ontology
+        and docs/clause-map.md.
+
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype
+        of each class. Do not paste specification text.
+        bcp47:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+bcp47:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

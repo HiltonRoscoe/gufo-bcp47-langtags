@@ -1,0 +1,134 @@
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#grammar-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/bcp47#> ;
+    dc:title "gUFO-BCP 47 language-tag examples"@en ;
+    rdfs:comment """
+        Examples and cited publications for the grammar module.
+        The gate unions this file with ontology/grammar.ttl.
+        This file imports only the spine. It does not import the
+        requirement-levels module. markup:rfc2119 is not redeclared;
+        that individual lives in the requirement-levels A-box.
+        Reference rows are the comment on the grammar ontology.
+        ISO publications are international standards in the cited role.
+        Other cited works are normative publications in the cited role.
+        The two subject editions are host specifications.
+        RFC 5646 cites RFC 4647, so RFC 4647 is also a referenced publication.
+    """@en .
+
+bcp47:languageTagLanguage a bcp47:LanguageTagLanguage ;
+    rdfs:label "language-tag language"@en .
+
+bcp47:languageRangeLanguage a bcp47:LanguageRangeLanguage ;
+    rdfs:label "language-range language"@en .
+
+bcp47:rfc5646 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 5646, September 2009"@en ;
+    markup:defines bcp47:languageTagLanguage .
+
+bcp47:rfc4647 a markup:NormativePublication , markup:HostSpecification , markup:ReferencedPublication ;
+    rdfs:label "RFC 4647, September 2006"@en ;
+    markup:defines bcp47:languageRangeLanguage .
+
+bcp47:rfc4646 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 4646, September 2006"@en .
+
+bcp47:rfc3066 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 3066, January 2001"@en .
+
+bcp47:rfc1766 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 1766, March 1995"@en .
+
+bcp47:rfc5234 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 5234, January 2008"@en .
+
+bcp47:rfc4234 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 4234, October 2005"@en .
+
+bcp47:rfc2026 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 2026, October 1996"@en .
+
+bcp47:rfc2277 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 2277, January 1998"@en .
+
+bcp47:rfc3339 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 3339, July 2002"@en .
+
+bcp47:rfc5226 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "RFC 5226, May 2008"@en .
+
+bcp47:iso639-1 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO 639-1:2002"@en .
+
+bcp47:iso639-2 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO 639-2:1998"@en .
+
+bcp47:iso639-3 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO 639-3:2007"@en .
+
+bcp47:iso639-5 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO 639-5:2008"@en .
+
+bcp47:iso15924 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO 15924:2004"@en .
+
+bcp47:iso3166-1 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO 3166-1:2006"@en .
+
+bcp47:iso646 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 646:1991"@en .
+
+bcp47:unM49 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UN M.49, Revision 4, June 1999"@en .
+
+bcp47:unicode50 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "Unicode Standard, Version 5.0, January 2007"@en .
+
+bcp47:uax14 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #14, August 2006"@en .
+
+bcp47:specialCasing a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "Unicode Special Casing, March 2008"@en .
+
+bcp47:subtagEn a bcp47:PrimaryLanguageSubtag ;
+    rdfs:label "en"@en .
+
+bcp47:subtagLatn a bcp47:ScriptSubtag ;
+    rdfs:label "Latn"@en .
+
+bcp47:subtagUS a bcp47:RegionSubtag ;
+    rdfs:label "US"@en .
+
+bcp47:exampleEnLatnUs a bcp47:Langtag ;
+    rdfs:label "en-Latn-US"@en ;
+    bcp47:hasPrimaryLanguage bcp47:subtagEn ;
+    bcp47:hasScript bcp47:subtagLatn ;
+    bcp47:hasRegion bcp47:subtagUS .
+
+bcp47:subtagPrivate a bcp47:PrivateUseSubtag ;
+    rdfs:label "private"@en .
+
+bcp47:exampleXPrivate a bcp47:PrivateUseTag ;
+    rdfs:label "x-private"@en ;
+    bcp47:hasPrivateUseSubtag bcp47:subtagPrivate .
+
+bcp47:wildcardRange a bcp47:BasicLanguageRange , bcp47:ExtendedLanguageRange ;
+    rdfs:label "*"@en .
+
+[ a owl:AllDifferent ;
+  owl:distinctMembers (
+      bcp47:exampleEnLatnUs
+      bcp47:exampleXPrivate
+      bcp47:wildcardRange
+      bcp47:subtagEn
+      bcp47:subtagLatn
+      bcp47:subtagUS
+      bcp47:subtagPrivate
+      bcp47:languageTagLanguage
+      bcp47:languageRangeLanguage
+  )
+] .
