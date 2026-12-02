@@ -80,6 +80,7 @@ class FoundationalGateTest {
                 "cq/foundational-cq.ttl")) {
             var text = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
             assertFalse(text.contains("bcp47:Document"), relative);
+            assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/eventb-coverage#"), relative);
         }
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
 

@@ -1,0 +1,342 @@
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentences of RFC 5646 and RFC 4647 considered for Event-B.
+# Not part of the reasoned ontology. This document imports the coverage
+# vocabulary and does not import the grammar or the spine.
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "BCP 47 Event-B coverage"@en ;
+    rdfs:comment "One row per behavioral sentence, plus the classification and shape sentences of the clauses whose closure document is the grammar module. The development is eventb/wildcard-ignore/."@en .
+
+# --- Development: non-initial wildcard is ignored ---
+
+bcp47:EventB-ExtendedLanguageRange a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:status "context" ;
+    ebcov:subject bcp47:ExtendedLanguageRange ;
+    ebcov:rodinComponent "Bcp47Wildcard.buc" ;
+    ebcov:rodinElement "ExtendedLanguageRange" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#ExtendedLanguageRange; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/bcp47#LanguageRange. Carrier set of extended language ranges. The class, its overlap with a basic range, and its disjointness from a language tag stay in the grammar module."@en ;
+    rdfs:label "extended language range carrier"@en .
+
+bcp47:EventB-Position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Bcp47Wildcard.buc" ;
+    ebcov:rodinElement "Position" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration first later. Machine state. carrier: none. The constants first and later are not OWL individuals and not a second copy of an enumeration."@en ;
+    rdfs:label "wildcard position"@en .
+
+bcp47:EventB-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Bcp47Wildcard.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending skipped. Machine state. carrier: none. pending and skipped are not a gUFO class."@en ;
+    rdfs:label "skip phase"@en .
+
+bcp47:EventB-4647-2-2-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "WildcardIgnore.bum" ;
+    ebcov:rodinElement "skip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "range∈ExtendedLanguageRange" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and phase=skipped. Clause 4647:2.2 says extended filtering ignores a wildcard that is not in the first position. Clause 4647:3.3.2 repeats that skip after the first subtag has been examined. The grammar module declares no event class for a match, and this machine does not add one. The range individual is unchanged."@en ;
+    rdfs:label "ignore a non-initial wildcard"@en .
+
+bcp47:EventB-4647-2-2-skip-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "WildcardIgnore_flag.bum" ;
+    ebcov:rodinElement "skip" ;
+    ebcov:refines "skip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "range∈ExtendedLanguageRange" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:action "ignored ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and phase=skipped. The concrete skip refines the abstract skip and raises the flag. A first-position parameter does not pass the guard."@en ;
+    rdfs:label "ignore a non-initial wildcard, flag"@en .
+
+bcp47:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "WildcardIgnore_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and phase=skipped. phase = skipped exactly when ignored is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "wildcard skip gluing invariant"@en .
+
+# --- Classification and shape, closure document is the grammar module ---
+
+bcp47:EventB-5646-2-1-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:LanguageTag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#LanguageTag; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/bcp47#Langtag https://hiltonroscoe.com/ns/gufo/bcp47#PrivateUseTag https://hiltonroscoe.com/ns/gufo/bcp47#GrandfatheredTag. Clause 5646:2.1 exhausts a well-formed tag by those three forms. The union stays in the grammar module."@en ;
+    rdfs:label "5646:2.1 three forms"@en .
+
+bcp47:EventB-5646-2-1-disjoint-private a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:Langtag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#Langtag; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/bcp47#PrivateUseTag. A generative tag and a whole private-use tag are different productions. The grammar module keeps them disjoint."@en ;
+    rdfs:label "5646:2.1 generative disjoint private-use"@en .
+
+bcp47:EventB-5646-2-1-disjoint-irregular a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:IrregularGrandfatheredTag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#IrregularGrandfatheredTag; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/bcp47#Langtag. Clause 5646:2.1 says an irregular tag does not match the generative production. The grammar module keeps that disjointness. A regular grandfathered tag is a generative tag, so this row does not disjoint those two classes."@en ;
+    rdfs:label "5646:2.1 irregular disjoint generative"@en .
+
+bcp47:EventB-5646-2-1-regular a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:RegularGrandfatheredTag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#RegularGrandfatheredTag; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/bcp47#Langtag. A regular grandfathered tag matches the generative production and is not decomposed into subtag individuals. The closed list stays an enumeration in the grammar module."@en ;
+    rdfs:label "5646:2.1 regular grandfathered"@en .
+
+bcp47:EventB-5646-2-1-irregular-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:IrregularGrandfatheredTag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#IrregularGrandfatheredTag; class: Classification; claim: enumeration of the irregular production. The seventeen spellings are a closed list. The list does not grow. That enumeration stays in the grammar module."@en ;
+    rdfs:label "5646:2.1 irregular list"@en .
+
+bcp47:EventB-5646-2-1-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:Langtag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#Langtag; class: Shape; claim: order primary extlang script region variant extension privateuse. The subtags of one generative tag are present together. The shape is not a phase. Object properties do not order their fillers, and this machine does not order them either."@en ;
+    rdfs:label "5646:2.1 subtag order"@en .
+
+bcp47:EventB-5646-2-1-slots a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:Langtag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#Langtag; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/bcp47#hasPrimaryLanguage. One primary language, at most one extended-language group, script, region, and private-use trailer, and repeatable variants and extensions. Those cardinalities and the functional links stay in the grammar module. A second or third extended-language subtag is well-formed here; permanent invalidity is clause 5646:2.2.2."@en ;
+    rdfs:label "5646:2.1 slot cardinality"@en .
+
+bcp47:EventB-5646-2-1-singleton a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:Singleton ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#Singleton; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/bcp47#hasSingleton. Singleton x introduces every private-use sequence. An extension singleton is not x. The individual singletonX and that exclusion stay in the grammar module."@en ;
+    rdfs:label "5646:2.1 singleton x"@en .
+
+bcp47:EventB-5646-2-1-repertoire a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:clauseNumber "4647:6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:Subtag ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#Subtag; class: Classification; claim: cardinality eight. A subtag is at most eight US-ASCII letters or digits, whitespace is absent, and clause 4647:6 names the same repertoire for a tag plus asterisk for a range. The bound is true of the individual with no before and no after. The grammar module records that OWL does not compute the length."@en ;
+    rdfs:label "subtag repertoire"@en .
+
+bcp47:EventB-4647-2-1-production a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:BasicLanguageRange ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#BasicLanguageRange; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/bcp47#LanguageRange. A basic range is the RFC 3066 tag shape or the single wildcard. It is not required to be well-formed under RFC 5646 or to be a registry member. The class stays in the grammar module and is not disjoint from an extended range."@en ;
+    rdfs:label "4647:2.1 basic range"@en .
+
+bcp47:EventB-4647-2-2-production a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:ExtendedLanguageRange ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#ExtendedLanguageRange; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/bcp47#LanguageRange. An extended range allows a wildcard in any subtag position. The class stays in the grammar module and is not disjoint from a basic range."@en ;
+    rdfs:label "4647:2.2 extended range"@en .
+
+bcp47:EventB-4647-2-2-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:LanguageRangeLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#LanguageRangeLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The range language is not the tag language and not a language range. Both disjointness links stay in the grammar module."@en ;
+    rdfs:label "4647:2.2 range language"@en .
+
+bcp47:EventB-4647-2-2-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject bcp47:ExtendedLanguageRange ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/bcp47#ExtendedLanguageRange; class: Shape; claim: order of the subtags of one extended range. Those subtags are present together. The shape is not a phase."@en ;
+    rdfs:label "4647:2.2 subtag order"@en .
+
+# --- Recorded. No closure document, or no single after-state. ---
+
+bcp47:EventB-5646-2-1-1-fold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: an ASCII uppercase letter is replaced by its lowercase equivalent. Clause 5646:2.1.1 maps A-Z onto a-z and says a locale map that emits a character outside that repertoire is not the fold. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number, so the fold is not a machine."@en ;
+    rdfs:label "5646:2.1.1 case fold"@en .
+
+bcp47:EventB-5646-2-2-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order private-use and extension sequences at the end, not interleaved with other subtags. The parts are present together. The shape is not a phase. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries clause 5646:2.2, so the order stays out of the wildcard machine."@en ;
+    rdfs:label "5646:2.2 sequence position"@en .
+
+bcp47:EventB-5646-2-2-sources a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.2.1" ;
+    ebcov:clauseNumber "5646:2.2.2" ;
+    ebcov:clauseNumber "5646:2.2.3" ;
+    ebcov:clauseNumber "5646:2.2.4" ;
+    ebcov:clauseNumber "5646:2.2.5" ;
+    ebcov:clauseNumber "5646:2.2.6" ;
+    ebcov:clauseNumber "5646:2.2.7" ;
+    ebcov:clauseNumber "5646:2.2.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration of registry rows drawn from the cited ISO, UN M.49, and extension specifications. The one primary slot, the extlang group, and the singleton exclusion are clause 5646:2.1. Preferred-Value, Prefix, and Suppress-Script are fields of that registry. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries these clause numbers."@en ;
+    rdfs:label "5646:2.2 subtag sources"@en .
+
+bcp47:EventB-5646-2-2-9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.2.9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality no repeated variant and no repeated singleton, and membership in one dated registry. Validity is that membership plus well-formedness. The grammar module declares no ValidTag class. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "5646:2.2.9 validity"@en .
+
+bcp47:EventB-5646-3-4-stable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: Type, Subtag, Tag, and Added stay unchanged, and an extlang Prefix is not added, changed, or removed. A registry edit is enabled only when it preserves those fields. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number, and neither document declares a registry record."@en ;
+    rdfs:label "5646:3.4 stable fields"@en .
+
+bcp47:EventB-5646-4-4-nolimit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality no maximum number of subtags. Clause 5646:4.4 states that absence. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "5646:4.4 no maximum length"@en .
+
+bcp47:EventB-5646-4-4-1-minimum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:4.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality at least 35 characters. A protocol that limits tag storage must allow that length. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "5646:4.4.1 minimum buffer"@en .
+
+bcp47:EventB-5646-4-4-2-truncate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:4.4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: subtags are removed from the right, and a trailing singleton is removed with them, until the tag fits. The removal replaces the tag with a shorter tag. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "5646:4.4.2 truncation"@en .
+
+bcp47:EventB-5646-4-5-canonical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: extension sequences are ordered by singleton, then a grandfathered, redundant, or subtag value that has a preferred value is replaced by that value. The preferred value is a registry field, and neither document declares that record. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "5646:4.5 canonical form"@en .
+
+bcp47:EventB-5646-4-5-extlang a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: after canonical form, a primary language that is also an extlang is preceded by that extlang's prefix. The prefix is a registry field. This after-state is not the canonical-form replacement. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "5646:4.5 extlang form"@en .
+
+bcp47:EventB-4647-2-compare a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a tag is compared with a range only after ASCII case folding. Clause 4647:2 requires that comparison. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number. LanguageRange has no clause number, so the grammar module is not selected for it."@en ;
+    rdfs:label "4647:2 case-insensitive comparison"@en .
+
+bcp47:EventB-4647-3-2-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a leading wildcard becomes the single wildcard, and every other wildcard subtag is removed. That map replaces an extended range with a basic range. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.2 extended range mapped to basic"@en .
+
+bcp47:EventB-4647-3-3-1-basic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the range equals the tag, or equals a prefix whose next character is a hyphen, or the range is the single wildcard and then matches any tag. The decision is matched or unmatched. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.3.1 basic filtering"@en .
+
+bcp47:EventB-4647-3-3-2-first a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the first subtags are equal or the range subtag is a wildcard, and otherwise the match fails. This is not the non-initial skip. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.3.2 first subtag"@en .
+
+bcp47:EventB-4647-3-3-2-equal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: equal later subtags advance both lists. The after-state is the next pair, not a failed match. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.3.2 equal subtags"@en .
+
+bcp47:EventB-4647-3-3-2-singleton a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a tag subtag that is a singleton and is not equal to the range subtag fails the match. The after-state is failure. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.3.2 singleton failure"@en .
+
+bcp47:EventB-4647-3-3-2-skip-tag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a tag subtag that is not equal and is not a singleton is skipped, and the range subtag stays. The after-state is the next tag subtag. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.3.2 skip a tag subtag"@en .
+
+bcp47:EventB-4647-3-3-2-success a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: when the range list is exhausted the match succeeds. The after-state is success. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.3.2 match succeeds"@en .
+
+bcp47:EventB-4647-3-4-lookup a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a trailing subtag is removed, a singleton is removed together with the following subtag, and the first remainder that equals a tag is returned. The after-state is that shorter range or the matching tag. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.4 lookup truncation"@en .
+
+bcp47:EventB-4647-3-4-star a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the single wildcard is skipped when another range follows it. The after-state is the next range. When no range follows, the result is the default, which clause 4647:3.4.1 leaves to the using specification. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.4 wildcard range"@en .
+
+bcp47:EventB-4647-3-schemes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality filtering returns zero or more tags and lookup returns one tag. Clause 4647:3 defines the two schemes by those result counts. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3 filtering and lookup"@en .
+
+bcp47:EventB-4647-3-3-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4647:3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality a match is at least as long as the range, and every non-wildcard subtag of the range appears in the match. That inclusion is true of the result and the range together. No class in https://hiltonroscoe.com/ns/gufo/bcp47# or https://hiltonroscoe.com/ns/gufo/bcp47#grammar carries this clause number."@en ;
+    rdfs:label "4647:3.3 filter result"@en .
+
+bcp47:EventB-unresolved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5646:2.1" ;
+    ebcov:clauseNumber "5646:2.1.1" ;
+    ebcov:clauseNumber "5646:2.2.7" ;
+    ebcov:clauseNumber "5646:3.4" ;
+    ebcov:clauseNumber "5646:3.5" ;
+    ebcov:clauseNumber "5646:4.4.1" ;
+    ebcov:clauseNumber "5646:4.5" ;
+    ebcov:clauseNumber "5646:4.6" ;
+    ebcov:clauseNumber "5646:6" ;
+    ebcov:clauseNumber "4647:2.1" ;
+    ebcov:clauseNumber "4647:2.2" ;
+    ebcov:clauseNumber "4647:2.3" ;
+    ebcov:clauseNumber "4647:3.1" ;
+    ebcov:clauseNumber "4647:3.2" ;
+    ebcov:clauseNumber "4647:3.3" ;
+    ebcov:clauseNumber "4647:3.3.1" ;
+    ebcov:clauseNumber "4647:3.4" ;
+    ebcov:clauseNumber "4647:3.4.1" ;
+    ebcov:clauseNumber "4647:4.1" ;
+    ebcov:clauseNumber "4647:4.2" ;
+    ebcov:clauseNumber "4647:4.3" ;
+    ebcov:clauseNumber "4647:5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The edition names no single after-state. A tag may be carried in any encoding that covers US-ASCII. Recommended capitalization is not required. Private-use values are a private agreement. Registry fields that may be added or removed, and a registration request, are accepted or left unchanged by a reviewer. A long tag may be refused or truncated. Case regularization and variant reordering are optional. An ill-formed basic range will probably match nothing. A wildcard matches any sequence in its position and does not fix how many subtags appear; clause 4647:4.2 repeats that denotation, and the non-initial skip is bcp47:EventB-4647-2-2-skip. The using protocol owns the priority-list syntax, the choice of scheme, the treatment of an extended range offered to a basic matcher, whether filtering results are ordered, extra rules for the basic wildcard, which item an extended range returns from lookup, and the default. Private-use matching is unpredictable. Security countermeasures are left to the application. None of https://hiltonroscoe.com/ns/gufo/bcp47#, https://hiltonroscoe.com/ns/gufo/bcp47#grammar, gUFO, or markup supplies the missing after-state."@en ;
+    rdfs:label "no single after-state"@en .
