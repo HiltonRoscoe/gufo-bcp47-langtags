@@ -38,6 +38,14 @@ cq/foundational-cq.ttl         competency questions the gate executes
 docs/clause-map.md             clause to phase map and reference rows
 ```
 
+## Event-B
+
+The grammar module is the closure document for clauses 5646:2.1, 4647:2.1, and 4647:2.2. It imports the spine, and the spine imports gUFO and markup. A language tag, a subtag, and a language range are co-existing individuals. Their productions, cardinalities, disjointness, and subtag order stay in OWL. Subtag order is a shape, not a phase.
+
+One transition is refined. Clause 4647:2.2 says extended filtering ignores a wildcard that is not in the first position, and clause 4647:3.3.2 repeats that skip. The development is `eventb/wildcard-ignore/`. The range stays an `bcp47:ExtendedLanguageRange` individual. There is no event class for a match, and the machine does not add one. `phase` and the position are machine state.
+
+Every other procedure stays unrefined. No class in `https://hiltonroscoe.com/ns/gufo/bcp47#` or `https://hiltonroscoe.com/ns/gufo/bcp47#grammar` carries the clause number of case folding, registry membership, registration, canonicalization, tag truncation, basic filtering, lookup, or the choice of default. Those sentences are recorded. Where the edition names more than one after-state and does not choose, the sentence is recorded as unresolved. The registry is `eventb/wildcard-ignore-coverage.ttl`. It imports the Event-B coverage vocabulary and does not import the grammar. The reasoned modules do not name that vocabulary.
+
 The spine stays class-free. Do not fill it with a `gufo:Kind` of `gufo:Object`. `bcp47:LanguageTag` is the class a later `xml:lang` uses. The attribute that spells the tag is not that class. Modules of this specification import the spine. Do not add classes to another specification's namespace.
 
 A normative production is encoded, or recorded with a rationale that names an expressivity limit. The grammar phase is included in `FoundationalGateTest` so one Maven test is the gate.

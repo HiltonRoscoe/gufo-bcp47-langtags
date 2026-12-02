@@ -1,0 +1,18 @@
+context Bcp47Wildcard /* Shallow carriers for clause 4647:2.2. ExtendedLanguageRange is the set of bcp47:ExtendedLanguageRange individuals. Position and Phase are machine state. They are not gUFO classes and they are not a second enumeration of an OWL one. */
+
+sets
+  ExtendedLanguageRange /* Individuals of bcp47:ExtendedLanguageRange. Not a language tag. */
+  Position /* first or later. Not an OWL class. */
+  Phase /* pending or skipped. Not an OWL class. */
+
+constants
+  first
+  later
+  pending
+  skipped
+
+axioms
+  @positions partition(Position,{first},{later}) /* The two positions are distinct and exhaust Position. */
+  @phases partition(Phase,{pending},{skipped}) /* The two phases are distinct and exhaust Phase. */
+
+end
