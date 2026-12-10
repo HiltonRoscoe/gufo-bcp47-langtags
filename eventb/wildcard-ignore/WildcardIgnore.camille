@@ -1,0 +1,28 @@
+machine WildcardIgnore /* Abstract machine for clause 4647:2.2. Extended filtering ignores a wildcard that is not in the first position. Clause 4647:3.3.2 repeats that skip. There is no event class for a match. */
+
+sees Bcp47Wildcard
+
+variables
+  phase /* Whether a non-initial wildcard has been skipped. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event skip /* Ignore a wildcard outside the first position. */
+  any range pos
+  where
+  @grd_phase phase=pending
+  @grd_range range∈ExtendedLanguageRange
+  @grd_pos pos∈Position
+  @grd_later pos=later
+  then
+  @act_phase phase ≔ skipped
+  end
+
+end
