@@ -1,0 +1,7 @@
+{
+  "title": "gufo-bcp47-langtags",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "grammar": "grammar.ttl"
+  }
+}
